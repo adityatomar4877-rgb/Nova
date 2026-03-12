@@ -1,4 +1,5 @@
 require('dotenv').config();
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
@@ -19,7 +20,7 @@ const io = new Server(server, {
 app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
-app.use('/screenshots', express.static('screenshots'));
+app.use('/screenshots', express.static(path.join(process.cwd(), 'screenshots')));
 
 // Make io accessible to routes
 app.set('io', io);

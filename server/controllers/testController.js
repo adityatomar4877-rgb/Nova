@@ -2,6 +2,7 @@ const testPlanner = require('../agents/testPlanner');
 const PlaywrightRunner = require('../services/playwrightRunner');
 const chaosEngine = require('../services/chaosEngine');
 const reportGenerator = require('../services/reportGenerator');
+const reportController = require('./reportController');
 const { initFirebase } = require('../../firebase/config');
 const { emitTestProgress, emitTestComplete, emitTestLog } = require('../services/socketService');
 
@@ -10,27 +11,120 @@ const { db } = initFirebase();
 // In-memory store for active tests
 const activeTests = new Map();
 
+// Simple concurrency guard — track running test IDs
+const runningTests = new Set();
+
+// ─── Input validation ────────────────────────────────────────────────────────
+
+function validateTestInput(testDescription, targetUrl) {
+  if (!testDescription || typeof testDescription !== 'string') {
+    return 'testDescription is required and must be a string';
+  }
+  if (testDescription.trim().length < 5) {
+    return 'testDescription is too short (minimum 5 characters)';
+  }
+  if (testDescription.length > 2000) {
+    return 'testDescription is too long (maximum 2000 characters)';
+  }
+  if (!targetUrl || typeof targetUrl !== 'string') {
+    return 'targetUrl is required and must be a string';
+  }
+  try {
+    const url = new URL(targetUrl);
+    if (!['http:', 'https:'].includes(url.protocol)) {
+      return 'targetUrl must use http or https';
+    }
+  } catch {
+    return 'targetUrl is not a valid URL';
+  }
+  return null;
+}
+
+// ─── Shared execution helper ─────────────────────────────────────────────────
+
+async function runExecution(io, testPlan, chaosMode) {
+  const testId = testPlan.testId;
+
+  if (runningTests.has(testId)) {
+    throw new Error(`Test ${testId} is already running`);
+  }
+
+  let planToExecute = testPlan;
+  if (chaosMode) {
+    planToExecute = chaosEngine.generateChaosTestPlan(testPlan);
+    emitTestLog(io, testId, {
+      type: 'info',
+      message: '🔥 Chaos Mode engaged! Generating adversarial test inputs...'
+    });
+  }
+
+  activeTests.set(testId, { plan: planToExecute, status: 'running' });
+  runningTests.add(testId);
+
+  try {
+    emitTestLog(io, testId, {
+      type: 'info',
+      message: '🚀 Launching browser and starting test execution...'
+    });
+
+    // Pass testId to runner so screenshots are namespaced per test
+    const runner = new PlaywrightRunner(testId);
+    const results = await runner.executeSteps(
+      planToExecute.steps,
+      planToExecute.targetUrl,
+      (progress) => {
+        emitTestProgress(io, testId, {
+          testId,
+          currentStep: progress.step,
+          totalSteps: progress.total,
+          result: progress.result
+        });
+      }
+    );
+
+    const report = reportGenerator.generateReport(planToExecute, results);
+
+    // Persist to Firebase (or local fallback)
+    try {
+      await db.collection('reports').doc(report.reportId).set(report);
+      await db.collection('testPlans').doc(testId).set({
+        ...planToExecute,
+        status: 'completed',
+        reportId: report.reportId
+      });
+    } catch (e) { /* local fallback below */ }
+
+    // Always sync to reportController's in-memory store so /api/reports works
+    reportController.storeReport(report);
+
+    activeTests.set(testId, { plan: planToExecute, status: 'completed', report });
+    emitTestComplete(io, testId, report);
+
+    return report;
+  } catch (error) {
+    activeTests.set(testId, { plan: planToExecute, status: 'failed', error: error.message });
+    emitTestLog(io, testId, { type: 'error', message: `Execution failed: ${error.message}` });
+    throw error;
+  } finally {
+    runningTests.delete(testId);
+  }
+}
+
+// ─── Controllers ─────────────────────────────────────────────────────────────
+
 const testController = {
-  /**
-   * Create a test plan from natural language
-   */
   async createTestPlan(req, res) {
     try {
       const { testDescription, targetUrl } = req.body;
 
-      if (!testDescription || !targetUrl) {
-        return res.status(400).json({
-          error: 'Missing required fields: testDescription, targetUrl'
-        });
-      }
+      const validationError = validateTestInput(testDescription, targetUrl);
+      if (validationError) return res.status(400).json({ error: validationError });
 
-      const testPlan = await testPlanner.generateTestPlan(testDescription, targetUrl);
+      const testPlan = await testPlanner.generateTestPlan(
+        testDescription.trim(), targetUrl.trim()
+      );
 
-      // Store plan
-      try {
-        await db.collection('testPlans').doc(testPlan.testId).set(testPlan);
-      } catch (e) { /* local fallback handles this */ }
-
+      try { await db.collection('testPlans').doc(testPlan.testId).set(testPlan); } catch (e) { }
       activeTests.set(testPlan.testId, { plan: testPlan, status: 'planned' });
 
       res.json({ success: true, testPlan });
@@ -40,189 +134,90 @@ const testController = {
     }
   },
 
-  /**
-   * Execute an existing test plan
-   */
   async executeTest(req, res) {
     try {
       const { testPlan, chaosMode } = req.body;
 
-      if (!testPlan) {
-        return res.status(400).json({ error: 'Missing testPlan' });
+      if (!testPlan || !testPlan.testId || !testPlan.steps || !testPlan.targetUrl) {
+        return res.status(400).json({ error: 'Missing or malformed testPlan' });
+      }
+      if (runningTests.has(testPlan.testId)) {
+        return res.status(409).json({ error: 'This test is already running' });
       }
 
       const io = req.app.get('io');
-      let planToExecute = testPlan;
 
-      // If chaos mode is enabled, generate chaos variant
-      if (chaosMode) {
-        planToExecute = chaosEngine.generateChaosTestPlan(testPlan);
-        emitTestLog(io, testPlan.testId, {
-          type: 'info',
-          message: '🔥 Chaos Mode engaged! Generating adversarial test inputs...'
-        });
-      }
-
-      activeTests.set(planToExecute.testId, {
-        plan: planToExecute,
-        status: 'running'
-      });
-
-      // Start execution in background
       res.json({
         success: true,
-        testId: planToExecute.testId,
+        testId: testPlan.testId,
         message: 'Test execution started',
-        totalSteps: planToExecute.steps.length
+        totalSteps: testPlan.steps.length
       });
 
-      // Execute asynchronously
-      const runner = new PlaywrightRunner();
-      const results = await runner.executeSteps(
-        planToExecute.steps,
-        planToExecute.targetUrl,
-        (progress) => {
-          emitTestProgress(io, testPlan.testId, {
-            testId: testPlan.testId,
-            currentStep: progress.step,
-            totalSteps: progress.total,
-            result: progress.result
-          });
-        }
-      );
-
-      // Generate report
-      const report = reportGenerator.generateReport(planToExecute, results);
-
-      // Store report
-      try {
-        await db.collection('reports').doc(report.reportId).set(report);
-      } catch (e) { /* local fallback */ }
-
-      activeTests.set(planToExecute.testId, {
-        plan: planToExecute,
-        status: 'completed',
-        report
+      runExecution(io, testPlan, !!chaosMode).catch(err => {
+        console.error('❌ Background execution error:', err);
       });
-
-      emitTestComplete(io, testPlan.testId, report);
     } catch (error) {
-      console.error('❌ Execution failed:', error);
-      const io = req.app.get('io');
-      emitTestLog(io, req.body.testPlan?.testId, {
-        type: 'error',
-        message: `Execution failed: ${error.message}`
-      });
+      console.error('❌ Execute endpoint error:', error);
+      res.status(500).json({ error: error.message });
     }
   },
 
-  /**
-   * Plan and run in one step (convenience endpoint)
-   */
   async planAndRun(req, res) {
     try {
       const { testDescription, targetUrl, chaosMode } = req.body;
 
-      if (!testDescription || !targetUrl) {
-        return res.status(400).json({
-          error: 'Missing required fields: testDescription, targetUrl'
-        });
-      }
+      const validationError = validateTestInput(testDescription, targetUrl);
+      if (validationError) return res.status(400).json({ error: validationError });
 
       const io = req.app.get('io');
 
-      // Step 1: Generate plan
       emitTestLog(io, 'pending', {
         type: 'info',
         message: '🧠 Generating test plan from natural language...'
       });
 
-      const testPlan = await testPlanner.generateTestPlan(testDescription, targetUrl);
+      const testPlan = await testPlanner.generateTestPlan(
+        testDescription.trim(), targetUrl.trim()
+      );
 
-      let planToExecute = testPlan;
-      if (chaosMode) {
-        planToExecute = chaosEngine.generateChaosTestPlan(testPlan);
-      }
+      activeTests.set(testPlan.testId, { plan: testPlan, status: 'planned' });
 
-      activeTests.set(testPlan.testId, {
-        plan: planToExecute,
-        status: 'running'
-      });
-
-      // Return immediately with testId
       res.json({
         success: true,
         testId: testPlan.testId,
-        testPlan: planToExecute,
+        testPlan,
         message: 'Test plan generated, execution starting...'
       });
 
-      // Step 2: Execute asynchronously
-      emitTestLog(io, testPlan.testId, {
-        type: 'info',
-        message: '🚀 Launching browser and starting test execution...'
+      runExecution(io, testPlan, !!chaosMode).catch(err => {
+        console.error('❌ Background plan-and-run error:', err);
       });
-
-      const runner = new PlaywrightRunner();
-      const results = await runner.executeSteps(
-        planToExecute.steps,
-        planToExecute.targetUrl,
-        (progress) => {
-          emitTestProgress(io, testPlan.testId, {
-            testId: testPlan.testId,
-            currentStep: progress.step,
-            totalSteps: progress.total,
-            result: progress.result
-          });
-        }
-      );
-
-      const report = reportGenerator.generateReport(planToExecute, results);
-
-      try {
-        await db.collection('reports').doc(report.reportId).set(report);
-        await db.collection('testPlans').doc(testPlan.testId).set({
-          ...planToExecute,
-          status: 'completed',
-          reportId: report.reportId
-        });
-      } catch (e) { /* local fallback */ }
-
-      activeTests.set(testPlan.testId, {
-        plan: planToExecute,
-        status: 'completed',
-        report
-      });
-
-      emitTestComplete(io, testPlan.testId, report);
     } catch (error) {
       console.error('❌ Plan and run failed:', error);
       res.status(500).json({ error: error.message });
     }
   },
 
-  /**
-   * Get test status
-   */
   async getTestStatus(req, res) {
     const { testId } = req.params;
-    const test = activeTests.get(testId);
 
-    if (!test) {
-      return res.status(404).json({ error: 'Test not found' });
+    if (!testId || typeof testId !== 'string') {
+      return res.status(400).json({ error: 'Invalid testId' });
     }
+
+    const test = activeTests.get(testId);
+    if (!test) return res.status(404).json({ error: 'Test not found' });
 
     res.json({
       testId,
       status: test.status,
       plan: test.plan,
-      report: test.report || null
+      report: test.report || null,
+      error: test.error || null
     });
   },
 
-  /**
-   * List all tests
-   */
   async listTests(req, res) {
     const tests = [];
     for (const [testId, test] of activeTests) {
