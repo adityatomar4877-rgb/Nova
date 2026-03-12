@@ -9,11 +9,14 @@ const novaActAgent = require('../agents/novaActAgent');
  * Uses Nova Act agent for intent-based element resolution.
  */
 class PlaywrightRunner {
-  constructor() {
+  constructor(testId) {
     this.browser = null;
     this.context = null;
     this.page = null;
-    this.screenshotDir = path.join(process.cwd(), 'screenshots');
+    this.consoleLogs = []; // Initialize here so it's always available
+    // Namespace screenshots per test to avoid concurrency collisions
+    this.testId = testId || `test_${Date.now()}`;
+    this.screenshotDir = path.join(process.cwd(), 'screenshots', this.testId);
     if (!fs.existsSync(this.screenshotDir)) {
       fs.mkdirSync(this.screenshotDir, { recursive: true });
     }
@@ -31,7 +34,6 @@ class PlaywrightRunner {
     this.page = await this.context.newPage();
 
     // Capture console logs
-    this.consoleLogs = [];
     this.page.on('console', msg => {
       this.consoleLogs.push({
         type: msg.type(),
@@ -332,7 +334,8 @@ class PlaywrightRunner {
     const filename = `${name}_${Date.now()}.png`;
     const filepath = path.join(this.screenshotDir, filename);
     await this.page.screenshot({ path: filepath, fullPage: false });
-    return `/screenshots/${filename}`;
+    // Return URL path using per-test subdirectory
+    return `/screenshots/${this.testId}/${filename}`;
   }
 
   async cleanup() {

@@ -25,7 +25,7 @@ interface TestItem {
 
 export default function Reports() {
   const [tests, setTests] = useState<TestItem[]>([])
-  const [filter, setFilter] = useState<'all' | 'passed' | 'failed' | 'running'>('all')
+  const [filter, setFilter] = useState<'all' | 'completed' | 'failed' | 'running'>('all')
   const [search, setSearch] = useState('')
 
   useEffect(() => {
@@ -38,11 +38,17 @@ export default function Reports() {
     try {
       const data = await testService.listTests()
       setTests(data)
-    } catch (e) {}
+    } catch (e) { }
   }
 
   const filteredTests = tests
-    .filter(t => filter === 'all' || t.status === filter || (filter === 'passed' && t.status === 'completed') || (filter === 'failed' && t.status === 'completed'))
+    .filter(t => {
+      if (filter === 'all') return true;
+      if (filter === 'running') return t.status === 'running';
+      if (filter === 'completed') return t.status === 'completed';
+      if (filter === 'failed') return t.status === 'failed';
+      return true;
+    })
     .filter(t => !search || t.name.toLowerCase().includes(search.toLowerCase()))
 
   const stats = {
@@ -100,15 +106,14 @@ export default function Reports() {
           />
         </div>
         <div className="flex gap-1">
-          {['all', 'running', 'completed'].map(f => (
+          {['all', 'running', 'completed', 'failed'].map(f => (
             <button
               key={f}
               onClick={() => setFilter(f as any)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                filter === f
+              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${filter === f
                   ? 'bg-brand-500/15 text-brand-400 border border-brand-500/20'
                   : 'text-white/40 hover:text-white/60 hover:bg-white/5'
-              }`}
+                }`}
             >
               {f.charAt(0).toUpperCase() + f.slice(1)}
             </button>
@@ -161,10 +166,9 @@ export default function Reports() {
                   <p className="text-xs text-white/30 font-mono truncate">{test.targetUrl}</p>
                 </div>
                 <div className="text-right">
-                  <span className={`text-xs font-medium ${
-                    test.status === 'completed' ? 'text-emerald-400' :
-                    test.status === 'running' ? 'text-blue-400' : 'text-white/40'
-                  }`}>
+                  <span className={`text-xs font-medium ${test.status === 'completed' ? 'text-emerald-400' :
+                      test.status === 'running' ? 'text-blue-400' : 'text-white/40'
+                    }`}>
                     {test.status.charAt(0).toUpperCase() + test.status.slice(1)}
                   </span>
                   <p className="text-[10px] text-white/20">

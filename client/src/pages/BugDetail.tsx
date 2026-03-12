@@ -18,7 +18,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react'
-import { testService, githubService, type TestReport, type Bug as BugType } from '../services/api'
+import { testService, githubService, reportService, type TestReport, type Bug as BugType } from '../services/api'
 
 export default function BugDetail() {
   const { reportId } = useParams<{ reportId: string }>()
@@ -35,20 +35,28 @@ export default function BugDetail() {
   const loadReport = async () => {
     if (!reportId) return
     try {
-      // Try to get from test status (which includes report)
-      const tests = await testService.listTests()
-      const test = tests.find((t: any) => t.reportId === reportId)
-      if (test) {
-        const status = await testService.getTestStatus(test.testId)
-        if (status.report) {
-          setReport(status.report)
-          // Auto-expand all bugs
-          setExpandedBugs(new Set(status.report.bugs?.map((b: BugType) => b.bugId) || []))
-          setLoading(false)
-          return
-        }
+      // Use the direct report endpoint — no need to scan all tests
+      const data = await reportService.getReport(reportId)
+      if (data) {
+        setReport(data)
+        setExpandedBugs(new Set(data.bugs?.map((b: BugType) => b.bugId) || []))
+        setLoading(false)
+        return
       }
-    } catch (e) {}
+    } catch (e) {
+      // Fallback: scan active tests for the report
+      try {
+        const tests = await testService.listTests()
+        const test = tests.find((t: any) => t.reportId === reportId)
+        if (test) {
+          const status = await testService.getTestStatus(test.testId)
+          if (status.report) {
+            setReport(status.report)
+            setExpandedBugs(new Set(status.report.bugs?.map((b: BugType) => b.bugId) || []))
+          }
+        }
+      } catch (e2) { }
+    }
     setLoading(false)
   }
 
@@ -130,11 +138,10 @@ export default function BugDetail() {
           </h1>
           <p className="text-sm text-white/40 font-mono">{report.targetUrl}</p>
         </div>
-        <div className={`px-4 py-2 rounded-xl font-semibold text-sm ${
-          report.status === 'PASSED'
+        <div className={`px-4 py-2 rounded-xl font-semibold text-sm ${report.status === 'PASSED'
             ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
             : 'bg-red-500/15 text-red-400 border border-red-500/20'
-        }`}>
+          }`}>
           {report.status === 'PASSED' ? '✅' : '❌'} {report.status}
         </div>
       </div>
@@ -201,12 +208,11 @@ export default function BugDetail() {
           {report.steps?.map((step, i) => (
             <div
               key={i}
-              className={`flex items-center gap-3 p-2.5 rounded-lg text-sm ${
-                step.status === 'passed' ? 'text-white/60' :
-                step.status === 'failed' ? 'bg-red-500/5 text-red-400' :
-                step.status === 'error' ? 'bg-red-500/10 text-red-400' :
-                'text-white/30'
-              }`}
+              className={`flex items-center gap-3 p-2.5 rounded-lg text-sm ${step.status === 'passed' ? 'text-white/60' :
+                  step.status === 'failed' ? 'bg-red-500/5 text-red-400' :
+                    step.status === 'error' ? 'bg-red-500/10 text-red-400' :
+                      'text-white/30'
+                }`}
             >
               <span className="text-base">{step.statusIcon}</span>
               <span className="font-mono text-xs text-white/30 w-8">#{step.step}</span>
@@ -358,8 +364,8 @@ export default function BugDetail() {
             {report.consoleLogs.map((log, i) => (
               <div key={i} className={
                 log.type === 'error' ? 'text-red-400' :
-                log.type === 'warning' ? 'text-yellow-400' :
-                'text-white/40'
+                  log.type === 'warning' ? 'text-yellow-400' :
+                    'text-white/40'
               }>
                 <span className="text-white/20 mr-2">
                   {new Date(log.timestamp).toLocaleTimeString()}

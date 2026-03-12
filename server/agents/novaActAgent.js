@@ -2,30 +2,45 @@
  * Nova Act Agent Service
  * Handles DOM-to-action reasoning using Amazon Nova Act
  * for visual/intent-based UI interaction.
+ *
+ * Falls back to robust heuristic selector matching when the
+ * Nova API is unavailable or credentials are not configured.
  */
 class NovaActAgent {
   constructor() {
-    this.apiEndpoint = process.env.NOVA_API_ENDPOINT;
+    this.region = process.env.AWS_REGION || 'us-east-1';
+    this.modelId = 'amazon.nova-lite-v1:0';
   }
 
   /**
-   * Analyze page state and determine the best action
-   * Uses visual understanding instead of brittle selectors
+   * Analyze page state and determine the best action.
+   * Uses visual understanding instead of brittle selectors.
    */
   async analyzeAndAct(pageState, intendedAction) {
     try {
       return await this.callNovaAct(pageState, intendedAction);
     } catch (error) {
-      console.warn('⚠️  Nova Act unavailable, using visual heuristic fallback');
       return this.visualHeuristicFallback(pageState, intendedAction);
     }
   }
 
   /**
-   * Call Nova Act API for visual UI understanding
+   * Call Nova via AWS Bedrock SDK (proper Sig V4 auth)
    */
   async callNovaAct(pageState, intendedAction) {
-    const axios = require('axios');
+    if (!process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
+      throw new Error('AWS credentials not configured');
+    }
+
+    let BedrockRuntimeClient, InvokeModelCommand;
+    try {
+      ({ BedrockRuntimeClient, InvokeModelCommand } =
+        require('@aws-sdk/client-bedrock-runtime'));
+    } catch {
+      throw new Error('@aws-sdk/client-bedrock-runtime not installed');
+    }
+
+    const client = new BedrockRuntimeClient({ region: this.region });
 
     const prompt = `You are an AI UI testing agent. Analyze the following page state and determine how to perform the intended action.
 
@@ -37,7 +52,7 @@ Interactive Elements: ${JSON.stringify(pageState.elements)}
 Intended Action: ${JSON.stringify(intendedAction)}
 
 Based on visual understanding, determine the best selector or method to perform this action.
-Return JSON with:
+Return JSON (no markdown fences) with:
 {
   "selector": "best CSS selector",
   "fallbackSelectors": ["alternative selectors"],
@@ -46,29 +61,31 @@ Return JSON with:
   "method": "click|type|etc"
 }`;
 
-    const response = await axios.post(
-      `${this.apiEndpoint}/model/amazon.nova-act-v1:0/invoke`,
-      {
-        inputText: prompt,
-        textGenerationConfig: { maxTokenCount: 1024, temperature: 0.2 }
-      },
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${process.env.NOVA_API_KEY}`
-        },
-        timeout: 15000
-      }
-    );
+    const payload = {
+      modelId: this.modelId,
+      contentType: 'application/json',
+      accept: 'application/json',
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: [{ text: prompt }] }],
+        inferenceConfig: { maxTokens: 1024, temperature: 0.2 }
+      })
+    };
 
-    const text = response.data.results?.[0]?.outputText || '';
+    const command = new InvokeModelCommand(payload);
+    const response = await client.send(command);
+
+    const responseBody = JSON.parse(new TextDecoder().decode(response.body));
+    const text = responseBody?.output?.message?.content?.[0]?.text || '';
+
     const jsonMatch = text.match(/\{[\s\S]*\}/);
-    return jsonMatch ? JSON.parse(jsonMatch[0]) : this.visualHeuristicFallback(pageState, intendedAction);
+    return jsonMatch
+      ? JSON.parse(jsonMatch[0])
+      : this.visualHeuristicFallback(pageState, intendedAction);
   }
 
   /**
    * Visual heuristic fallback — finds elements by text content,
-   * aria labels, placeholders, and semantic meaning
+   * aria labels, placeholders, and semantic meaning.
    */
   visualHeuristicFallback(pageState, intendedAction) {
     const element = intendedAction.element || '';
@@ -76,7 +93,6 @@ Return JSON with:
     const selectors = [];
     const fallbacks = [];
 
-    // Search strategies by element description
     if (elementLower.includes('email')) {
       selectors.push('input[type="email"]', 'input[name*="email"]', 'input[placeholder*="email" i]');
     }
@@ -91,17 +107,21 @@ Return JSON with:
     }
     if (elementLower.includes('button') || elementLower.includes('submit') || elementLower.includes('click')) {
       const btnText = element.replace(/button|click|submit/gi, '').trim();
-      selectors.push(`button:has-text("${btnText}")`, 'button[type="submit"]', `input[type="submit"]`);
+      if (btnText) selectors.push(`button:has-text("${btnText}")`);
+      selectors.push('button[type="submit"]', 'input[type="submit"]');
     }
     if (elementLower.includes('link')) {
       const linkText = element.replace(/link/gi, '').trim();
-      selectors.push(`a:has-text("${linkText}")`);
+      if (linkText) selectors.push(`a:has-text("${linkText}")`);
     }
     if (elementLower.includes('signup') || elementLower.includes('sign up') || elementLower.includes('create account')) {
       selectors.push('button:has-text("Sign Up")', 'button:has-text("Create Account")', 'a:has-text("Sign Up")');
     }
     if (elementLower.includes('login') || elementLower.includes('sign in')) {
       selectors.push('button:has-text("Log In")', 'button:has-text("Sign In")', 'a:has-text("Login")');
+    }
+    if (elementLower.includes('forgot') || elementLower.includes('reset')) {
+      selectors.push('a:has-text("Forgot")', 'a:has-text("Reset")', 'button:has-text("Reset")');
     }
     if (elementLower.includes('amount')) {
       selectors.push('input[name*="amount"]', 'input[placeholder*="amount" i]', 'input[type="number"]');
@@ -112,8 +132,10 @@ Return JSON with:
     if (elementLower.includes('success') || elementLower.includes('message') || elementLower.includes('confirmation')) {
       selectors.push('.success', '.alert-success', '[role="alert"]', '.message', '.notification');
     }
+    if (elementLower.includes('dashboard') || elementLower.includes('welcome')) {
+      selectors.push('h1', 'h2', '.dashboard', '.welcome', '[data-testid="dashboard"]');
+    }
 
-    // Generic text-based fallback
     fallbacks.push(
       `text="${element}"`,
       `[aria-label*="${element}" i]`,
@@ -140,7 +162,6 @@ Return JSON with:
       attempts: []
     };
 
-    // Try fallback selectors
     for (const selector of fallbackSelectors) {
       try {
         const element = await page.$(selector);
@@ -164,7 +185,7 @@ Return JSON with:
       const textContent = originalSelector
         .replace(/.*"([^"]*)".*/, '$1')
         .replace(/.*text=/, '');
-      if (textContent) {
+      if (textContent && textContent !== originalSelector) {
         const byText = await page.$(`text="${textContent}"`);
         if (byText && await byText.isVisible()) {
           results.healed = true;

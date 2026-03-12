@@ -4,11 +4,16 @@ const { v4: uuidv4 } = require('uuid');
  * Test Planner Service
  * Uses Amazon Nova 2 Lite to convert natural language test descriptions
  * into structured, executable test steps.
+ *
+ * AWS Bedrock requires AWS Signature V4 signing — NOT a Bearer token.
+ * This implementation uses the @aws-sdk/client-bedrock-runtime package
+ * when AWS credentials are configured, and falls back to the intelligent
+ * NLP planner when they are not.
  */
 class TestPlanner {
   constructor() {
-    this.apiKey = process.env.NOVA_API_KEY;
-    this.endpoint = process.env.NOVA_API_ENDPOINT;
+    this.region = process.env.AWS_REGION || 'us-east-1';
+    this.modelId = 'amazon.nova-lite-v1:0';
   }
 
   /**
@@ -18,7 +23,6 @@ class TestPlanner {
     const testId = uuidv4();
 
     try {
-      // Attempt Nova 2 Lite API call
       const steps = await this.callNovaAPI(naturalLanguageTest, targetUrl);
       return {
         testId,
@@ -29,7 +33,7 @@ class TestPlanner {
         status: 'planned'
       };
     } catch (error) {
-      console.warn('⚠️  Nova API unavailable, using intelligent fallback planner');
+      console.warn('⚠️  Nova API unavailable, using intelligent fallback planner:', error.message);
       const steps = this.intelligentFallbackPlan(naturalLanguageTest, targetUrl);
       return {
         testId,
@@ -43,9 +47,25 @@ class TestPlanner {
   }
 
   /**
-   * Call Amazon Nova 2 Lite for test plan generation
+   * Call Amazon Bedrock Nova 2 Lite using the AWS SDK (proper Sig V4 auth)
    */
   async callNovaAPI(testDescription, targetUrl) {
+    // Require AWS credentials — fail fast so we fall back gracefully
+    if (!process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
+      throw new Error('AWS credentials not configured');
+    }
+
+    // Lazy-require so the server starts even without the SDK installed
+    let BedrockRuntimeClient, InvokeModelCommand;
+    try {
+      ({ BedrockRuntimeClient, InvokeModelCommand } =
+        require('@aws-sdk/client-bedrock-runtime'));
+    } catch {
+      throw new Error('@aws-sdk/client-bedrock-runtime not installed');
+    }
+
+    const client = new BedrockRuntimeClient({ region: this.region });
+
     const prompt = `You are an expert QA test planner. Convert the following natural language test description into structured test steps.
 
 Target URL: ${targetUrl}
@@ -60,35 +80,29 @@ Return a JSON array of test steps with this exact format:
 ]
 
 Valid actions: navigate, click, type, verify, scroll, wait, screenshot, hover
-Return ONLY the JSON array.`;
+Return ONLY the JSON array, no markdown fences.`;
 
-    // Amazon Bedrock / Nova API integration
-    const axios = require('axios');
-    const response = await axios.post(
-      `${this.endpoint}/model/amazon.nova-lite-v1:0/invoke`,
-      {
-        inputText: prompt,
-        textGenerationConfig: {
-          maxTokenCount: 2048,
-          temperature: 0.3,
-          topP: 0.9
-        }
-      },
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${this.apiKey}`
-        },
-        timeout: 30000
-      }
-    );
+    const payload = {
+      modelId: this.modelId,
+      contentType: 'application/json',
+      accept: 'application/json',
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: [{ text: prompt }] }],
+        inferenceConfig: { maxTokens: 2048, temperature: 0.3, topP: 0.9 }
+      })
+    };
 
-    const responseText = response.data.results?.[0]?.outputText || '';
+    const command = new InvokeModelCommand(payload);
+    const response = await client.send(command);
+
+    const responseBody = JSON.parse(new TextDecoder().decode(response.body));
+    const responseText = responseBody?.output?.message?.content?.[0]?.text || '';
+
     const jsonMatch = responseText.match(/\[[\s\S]*\]/);
     if (jsonMatch) {
       return JSON.parse(jsonMatch[0]);
     }
-    throw new Error('Could not parse Nova response');
+    throw new Error('Could not parse Nova response as JSON array');
   }
 
   /**
@@ -100,7 +114,6 @@ Return ONLY the JSON array.`;
     const steps = [];
     let stepNum = 1;
 
-    // Navigate to the target URL first
     steps.push({
       step: stepNum++,
       action: 'navigate',
@@ -114,7 +127,6 @@ Return ONLY the JSON array.`;
       description: 'Capture initial page state'
     });
 
-    // Detect signup/registration flow
     if (desc.includes('signup') || desc.includes('sign up') || desc.includes('register')) {
       steps.push(
         { step: stepNum++, action: 'click', element: 'signup link or button', description: 'Navigate to signup page' },
@@ -129,7 +141,6 @@ Return ONLY the JSON array.`;
       );
     }
 
-    // Detect login flow
     if (desc.includes('login') || desc.includes('log in') || desc.includes('sign in')) {
       steps.push(
         { step: stepNum++, action: 'click', element: 'login link or button', description: 'Navigate to login page' },
@@ -143,7 +154,6 @@ Return ONLY the JSON array.`;
       );
     }
 
-    // Detect password reset
     if (desc.includes('password reset') || desc.includes('forgot password') || desc.includes('reset password')) {
       steps.push(
         { step: stepNum++, action: 'click', element: 'forgot password or reset link', description: 'Click forgot password' },
@@ -155,7 +165,6 @@ Return ONLY the JSON array.`;
       );
     }
 
-    // Detect transfer / payment flow
     if (desc.includes('transfer') || desc.includes('payment') || desc.includes('send money')) {
       steps.push(
         { step: stepNum++, action: 'click', element: 'transfer or payment link', description: 'Navigate to transfer page' },
@@ -169,7 +178,6 @@ Return ONLY the JSON array.`;
       );
     }
 
-    // Detect cart / checkout flow
     if (desc.includes('cart') || desc.includes('checkout') || desc.includes('purchase')) {
       steps.push(
         { step: stepNum++, action: 'click', element: 'cart or checkout link', description: 'Navigate to cart' },
@@ -181,7 +189,14 @@ Return ONLY the JSON array.`;
       );
     }
 
-    // Final screenshot
+    // If no known flow was detected, add a generic exploration set
+    if (steps.length === 2) {
+      steps.push(
+        { step: stepNum++, action: 'scroll', description: 'Scroll to explore the page' },
+        { step: stepNum++, action: 'screenshot', description: 'Capture scrolled state' }
+      );
+    }
+
     steps.push({
       step: stepNum++,
       action: 'screenshot',
