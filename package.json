@@ -4,11 +4,12 @@
   "description": "AI-powered UI testing agent that understands intent instead of brittle CSS selectors",
   "private": true,
   "scripts": {
+    "postinstall": "npx playwright install chromium && cd client && npm install && cd ../demo-app && npm install",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\" \"npm run dev:demo\"",
     "dev:server": "nodemon server/index.js",
     "dev:client": "cd client && npm run dev",
     "dev:demo": "cd demo-app && npm run dev",
-    "install:all": "npm install && cd client && npm install && cd ../demo-app && npm install",
+    "install:all": "npm install",
     "build": "cd client && npm run build",
     "start": "node server/index.js"
   },
