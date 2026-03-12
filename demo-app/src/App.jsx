@@ -9,7 +9,7 @@ import './styles.css'
 
 function Nav() {
   const location = useLocation()
-  const isAuth = ['/login', '/signup', '/reset-password'].includes(location.pathname)
+  const isAuth = ['/login', '/signup', '/reset-password', '/'].includes(location.pathname)
 
   if (isAuth) return null
 
@@ -29,6 +29,20 @@ function Nav() {
   )
 }
 
+function QABotBadge() {
+  return (
+    <a
+      href="http://localhost:5173/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="qabot-badge"
+    >
+      <span className="qabot-badge-dot" />
+      🤖 Tested by QA Bot
+    </a>
+  )
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -44,6 +58,7 @@ function App() {
           <Route path="/cart" element={<Cart />} />
         </Routes>
       </div>
+      <QABotBadge />
     </BrowserRouter>
   )
 }
