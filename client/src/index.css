@@ -8,6 +8,9 @@
     margin: 0;
     padding: 0;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background: #020617;
@@ -101,4 +104,61 @@
 @keyframes gradient-rotate {
   0% { --angle: 0deg; }
   100% { --angle: 360deg; }
+}
+
+/* ═══════════════════════════════════
+   LANDING PAGE ANIMATIONS
+   ═══════════════════════════════════ */
+
+/* Text shimmer animation */
+.landing-text-shimmer {
+  animation: landing-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes landing-shimmer {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+/* Typing cursor blink */
+.landing-cursor {
+  animation: landing-blink 1s step-end infinite;
+  color: rgba(99, 102, 241, 0.7);
+  font-weight: 300;
+}
+
+@keyframes landing-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Badge glow pulse */
+.landing-badge-glow {
+  animation: landing-badge-pulse 3s ease-in-out infinite;
+}
+
+@keyframes landing-badge-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+}
+
+/* Chaos mode section pulse */
+.landing-chaos-pulse {
+  animation: landing-chaos-glow 3s ease-in-out infinite;
+}
+
+@keyframes landing-chaos-glow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
 }
