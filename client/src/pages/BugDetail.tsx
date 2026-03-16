@@ -17,6 +17,7 @@ import {
   Shield,
   ChevronDown,
   ChevronUp,
+  Download,
 } from 'lucide-react'
 import { testService, githubService, reportService, type TestReport, type Bug as BugType } from '../services/api'
 
@@ -138,11 +139,21 @@ export default function BugDetail() {
           </h1>
           <p className="text-sm text-white/40 font-mono">{report.targetUrl}</p>
         </div>
-        <div className={`px-4 py-2 rounded-xl font-semibold text-sm ${report.status === 'PASSED'
-            ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
-            : 'bg-red-500/15 text-red-400 border border-red-500/20'
-          }`}>
-          {report.status === 'PASSED' ? '✅' : '❌'} {report.status}
+        <div className="flex items-center gap-3">
+          <a
+            href={reportService.downloadPdfUrl(reportId!)}
+            download
+            className="btn-secondary flex items-center gap-2 text-sm"
+          >
+            <Download className="w-4 h-4" />
+            Export PDF
+          </a>
+          <div className={`px-4 py-2 rounded-xl font-semibold text-sm ${report.status === 'PASSED'
+              ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
+              : 'bg-red-500/15 text-red-400 border border-red-500/20'
+            }`}>
+            {report.status === 'PASSED' ? '✅' : '❌'} {report.status}
+          </div>
         </div>
       </div>
 

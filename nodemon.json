@@ -1,0 +1,13 @@
+{
+    "watch": [
+        "server"
+    ],
+    "ext": "js,json",
+    "ignore": [
+        "data/*",
+        "screenshots/*",
+        "client/*",
+        "demo-app/*"
+    ],
+    "exec": "node server/index.js"
+}

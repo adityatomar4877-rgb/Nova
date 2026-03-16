@@ -1,61 +1,45 @@
 const { v4: uuidv4 } = require('uuid');
 
-/**
- * Test Planner Service
- * Uses Amazon Nova 2 Lite to convert natural language test descriptions
- * into structured, executable test steps.
- *
- * AWS Bedrock requires AWS Signature V4 signing — NOT a Bearer token.
- * This implementation uses the @aws-sdk/client-bedrock-runtime package
- * when AWS credentials are configured, and falls back to the intelligent
- * NLP planner when they are not.
- */
 class TestPlanner {
   constructor() {
     this.region = process.env.AWS_REGION || 'us-east-1';
     this.modelId = 'amazon.nova-lite-v1:0';
   }
 
-  /**
-   * Convert natural language test description to structured test plan
-   */
   async generateTestPlan(naturalLanguageTest, targetUrl) {
     const testId = uuidv4();
 
-    try {
-      const steps = await this.callNovaAPI(naturalLanguageTest, targetUrl);
-      return {
-        testId,
-        name: naturalLanguageTest,
-        targetUrl,
-        steps,
-        createdAt: new Date().toISOString(),
-        status: 'planned'
-      };
-    } catch (error) {
-      console.warn('⚠️  Nova API unavailable, using intelligent fallback planner:', error.message);
-      const steps = this.intelligentFallbackPlan(naturalLanguageTest, targetUrl);
-      return {
-        testId,
-        name: naturalLanguageTest,
-        targetUrl,
-        steps,
-        createdAt: new Date().toISOString(),
-        status: 'planned'
-      };
+    // Set USE_NOVA_API=true in .env to enable AI-powered planning
+    const useApi = process.env.USE_NOVA_API === 'true';
+
+    let steps = null;
+    if (useApi) {
+      try {
+        steps = await this.callNovaAPI(naturalLanguageTest, targetUrl);
+      } catch (err) {
+        console.warn(`⚠️  Nova API unavailable (${this._errorMessage(err)}), using fallback planner`);
+      }
     }
+
+    if (!Array.isArray(steps) || steps.length === 0) {
+      steps = this.intelligentFallbackPlan(naturalLanguageTest, targetUrl);
+    }
+
+    return {
+      testId,
+      name: naturalLanguageTest,
+      targetUrl,
+      steps,
+      createdAt: new Date().toISOString(),
+      status: 'planned'
+    };
   }
 
-  /**
-   * Call Amazon Bedrock Nova 2 Lite using the AWS SDK (proper Sig V4 auth)
-   */
   async callNovaAPI(testDescription, targetUrl) {
-    // Require AWS credentials — fail fast so we fall back gracefully
     if (!process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
       throw new Error('AWS credentials not configured');
     }
 
-    // Lazy-require so the server starts even without the SDK installed
     let BedrockRuntimeClient, InvokeModelCommand;
     try {
       ({ BedrockRuntimeClient, InvokeModelCommand } =
@@ -82,18 +66,22 @@ Return a JSON array of test steps with this exact format:
 Valid actions: navigate, click, type, verify, scroll, wait, screenshot, hover
 Return ONLY the JSON array, no markdown fences.`;
 
-    const payload = {
-      modelId: this.modelId,
-      contentType: 'application/json',
-      accept: 'application/json',
-      body: JSON.stringify({
-        messages: [{ role: 'user', content: [{ text: prompt }] }],
-        inferenceConfig: { maxTokens: 2048, temperature: 0.3, topP: 0.9 }
-      })
-    };
-
-    const command = new InvokeModelCommand(payload);
-    const response = await client.send(command);
+    let response;
+    try {
+      const command = new InvokeModelCommand({
+        modelId: this.modelId,
+        contentType: 'application/json',
+        accept: 'application/json',
+        body: JSON.stringify({
+          messages: [{ role: 'user', content: [{ text: prompt }] }],
+          inferenceConfig: { maxTokens: 2048, temperature: 0.3, topP: 0.9 }
+        })
+      });
+      response = await client.send(command);
+    } catch (err) {
+      // Normalise AWS ServiceException → plain Error so it logs cleanly
+      throw new Error(this._errorMessage(err));
+    }
 
     const responseBody = JSON.parse(new TextDecoder().decode(response.body));
     const responseText = responseBody?.output?.message?.content?.[0]?.text || '';
@@ -102,30 +90,27 @@ Return ONLY the JSON array, no markdown fences.`;
     if (jsonMatch) {
       return JSON.parse(jsonMatch[0]);
     }
-    throw new Error('Could not parse Nova response as JSON array');
+    throw new Error('Nova response did not contain a valid JSON array');
   }
 
-  /**
-   * Intelligent fallback planner that parses natural language
-   * and generates reasonable test steps without AI API
-   */
+  // Safely extract a message string from any error type
+  _errorMessage(err) {
+    if (!err) return 'unknown error';
+    if (typeof err === 'string') return err;
+    if (err.message) return err.message;
+    if (err.Code) return err.Code;          // AWS error codes
+    if (err.code) return err.code;
+    if (err.name) return err.name;
+    try { return JSON.stringify(err); } catch { return 'unknown error'; }
+  }
+
   intelligentFallbackPlan(testDescription, targetUrl) {
     const desc = testDescription.toLowerCase();
     const steps = [];
     let stepNum = 1;
 
-    steps.push({
-      step: stepNum++,
-      action: 'navigate',
-      target: targetUrl,
-      description: `Navigate to ${targetUrl}`
-    });
-
-    steps.push({
-      step: stepNum++,
-      action: 'screenshot',
-      description: 'Capture initial page state'
-    });
+    steps.push({ step: stepNum++, action: 'navigate', target: targetUrl, description: `Navigate to ${targetUrl}` });
+    steps.push({ step: stepNum++, action: 'screenshot', description: 'Capture initial page state' });
 
     if (desc.includes('signup') || desc.includes('sign up') || desc.includes('register')) {
       steps.push(
@@ -189,7 +174,7 @@ Return ONLY the JSON array, no markdown fences.`;
       );
     }
 
-    // If no known flow was detected, add a generic exploration set
+    // Generic fallback if no flow matched
     if (steps.length === 2) {
       steps.push(
         { step: stepNum++, action: 'scroll', description: 'Scroll to explore the page' },
@@ -197,12 +182,7 @@ Return ONLY the JSON array, no markdown fences.`;
       );
     }
 
-    steps.push({
-      step: stepNum++,
-      action: 'screenshot',
-      description: 'Capture final page state'
-    });
-
+    steps.push({ step: stepNum++, action: 'screenshot', description: 'Capture final page state' });
     return steps;
   }
 }

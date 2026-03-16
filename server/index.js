@@ -5,10 +5,16 @@ const cors = require('cors');
 const morgan = require('morgan');
 const http = require('http');
 const { Server } = require('socket.io');
+
 const testRoutes = require('./routes/testRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const githubRoutes = require('./routes/githubRoutes');
+const scheduleRoutes = require('./routes/scheduleRoutes');
 const { setupSocketHandlers } = require('./services/socketService');
+const schedulerService = require('./services/schedulerService');
+const persistence = require('./services/persistenceService');
+const reportController = require('./controllers/reportController');
+const testController = require('./controllers/testController');
 
 const app = express();
 const server = http.createServer(app);
@@ -29,6 +35,7 @@ app.set('io', io);
 app.use('/api/tests', testRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/github', githubRoutes);
+app.use('/api/schedules', scheduleRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -37,6 +44,24 @@ app.get('/api/health', (req, res) => {
 
 // Socket.io
 setupSocketHandlers(io);
+
+// ─── Restore persisted state on startup ──────────────────────────────────────
+
+const persistedTests = persistence.getAllTests();
+if (persistedTests.length > 0) {
+  console.log(`📂 Restored ${persistedTests.length} test(s) from disk`);
+  testController.hydrateFromPersistence(persistedTests);
+}
+
+const persistedReports = persistence.getAllReports();
+if (persistedReports.length > 0) {
+  console.log(`📂 Restored ${persistedReports.length} report(s) from disk`);
+  persistedReports.forEach(r => reportController.storeReport(r));
+}
+
+// Wire scheduler and restore active schedules
+schedulerService.setTestRunner(testController.runExecution);
+schedulerService.restoreSchedules(io);
 
 const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => {

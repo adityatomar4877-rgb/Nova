@@ -8,11 +8,15 @@ import {
   FileText,
   Zap,
   Github,
+  Calendar,
+  GitCompare,
 } from 'lucide-react'
 
 const navItems = [
   { path: '/', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/reports', label: 'Reports', icon: FileText },
+  { path: '/schedule', label: 'Schedule', icon: Calendar },
+  { path: '/compare', label: 'Compare', icon: GitCompare },
 ]
 
 export default function Layout({ children }: { children: ReactNode }) {

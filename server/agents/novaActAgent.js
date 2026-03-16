@@ -1,32 +1,27 @@
-/**
- * Nova Act Agent Service
- * Handles DOM-to-action reasoning using Amazon Nova Act
- * for visual/intent-based UI interaction.
- *
- * Falls back to robust heuristic selector matching when the
- * Nova API is unavailable or credentials are not configured.
- */
 class NovaActAgent {
   constructor() {
     this.region = process.env.AWS_REGION || 'us-east-1';
     this.modelId = 'amazon.nova-lite-v1:0';
   }
 
-  /**
-   * Analyze page state and determine the best action.
-   * Uses visual understanding instead of brittle selectors.
-   */
+  // Set USE_NOVA_API=true in .env to enable AI-powered element resolution
   async analyzeAndAct(pageState, intendedAction) {
-    try {
-      return await this.callNovaAct(pageState, intendedAction);
-    } catch (error) {
-      return this.visualHeuristicFallback(pageState, intendedAction);
+    const useApi = process.env.USE_NOVA_API === 'true';
+
+    if (useApi) {
+      try {
+        const result = await this.callNovaAct(pageState, intendedAction);
+        if (result && typeof result.selector === 'string' && result.selector.length > 0) {
+          return result;
+        }
+      } catch (err) {
+        // Silently fall through to heuristic
+      }
     }
+
+    return this.visualHeuristicFallback(pageState, intendedAction);
   }
 
-  /**
-   * Call Nova via AWS Bedrock SDK (proper Sig V4 auth)
-   */
   async callNovaAct(pageState, intendedAction) {
     if (!process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
       throw new Error('AWS credentials not configured');
@@ -51,7 +46,6 @@ Interactive Elements: ${JSON.stringify(pageState.elements)}
 
 Intended Action: ${JSON.stringify(intendedAction)}
 
-Based on visual understanding, determine the best selector or method to perform this action.
 Return JSON (no markdown fences) with:
 {
   "selector": "best CSS selector",
@@ -61,32 +55,29 @@ Return JSON (no markdown fences) with:
   "method": "click|type|etc"
 }`;
 
-    const payload = {
-      modelId: this.modelId,
-      contentType: 'application/json',
-      accept: 'application/json',
-      body: JSON.stringify({
-        messages: [{ role: 'user', content: [{ text: prompt }] }],
-        inferenceConfig: { maxTokens: 1024, temperature: 0.2 }
-      })
-    };
-
-    const command = new InvokeModelCommand(payload);
-    const response = await client.send(command);
+    let response;
+    try {
+      const command = new InvokeModelCommand({
+        modelId: this.modelId,
+        contentType: 'application/json',
+        accept: 'application/json',
+        body: JSON.stringify({
+          messages: [{ role: 'user', content: [{ text: prompt }] }],
+          inferenceConfig: { maxTokens: 1024, temperature: 0.2 }
+        })
+      });
+      response = await client.send(command);
+    } catch (err) {
+      throw new Error(this._errorMessage(err));
+    }
 
     const responseBody = JSON.parse(new TextDecoder().decode(response.body));
     const text = responseBody?.output?.message?.content?.[0]?.text || '';
-
     const jsonMatch = text.match(/\{[\s\S]*\}/);
-    return jsonMatch
-      ? JSON.parse(jsonMatch[0])
-      : this.visualHeuristicFallback(pageState, intendedAction);
+    if (!jsonMatch) throw new Error('No JSON in Nova response');
+    return JSON.parse(jsonMatch[0]);
   }
 
-  /**
-   * Visual heuristic fallback — finds elements by text content,
-   * aria labels, placeholders, and semantic meaning.
-   */
   visualHeuristicFallback(pageState, intendedAction) {
     const element = intendedAction.element || '';
     const elementLower = element.toLowerCase();
@@ -133,7 +124,7 @@ Return JSON (no markdown fences) with:
       selectors.push('.success', '.alert-success', '[role="alert"]', '.message', '.notification');
     }
     if (elementLower.includes('dashboard') || elementLower.includes('welcome')) {
-      selectors.push('h1', 'h2', '.dashboard', '.welcome', '[data-testid="dashboard"]');
+      selectors.push('h1', 'h2', '.dashboard', '.welcome');
     }
 
     fallbacks.push(
@@ -147,32 +138,22 @@ Return JSON (no markdown fences) with:
       selector: selectors[0] || fallbacks[0],
       fallbackSelectors: [...selectors.slice(1), ...fallbacks],
       confidence: selectors.length > 0 ? 0.75 : 0.5,
-      reasoning: `Heuristic match based on element description: "${element}"`,
+      reasoning: `Heuristic match for: "${element}"`,
       method: intendedAction.action || 'click'
     };
   }
 
-  /**
-   * Self-healing: when a selector fails, try alternatives
-   */
   async selfHeal(page, originalSelector, fallbackSelectors, action) {
-    const results = {
-      healed: false,
-      usedSelector: null,
-      attempts: []
-    };
+    const results = { healed: false, usedSelector: null, attempts: [] };
 
     for (const selector of fallbackSelectors) {
       try {
-        const element = await page.$(selector);
-        if (element) {
-          const isVisible = await element.isVisible();
-          if (isVisible) {
-            results.healed = true;
-            results.usedSelector = selector;
-            results.attempts.push({ selector, status: 'success' });
-            return results;
-          }
+        const el = await page.$(selector);
+        if (el && await el.isVisible()) {
+          results.healed = true;
+          results.usedSelector = selector;
+          results.attempts.push({ selector, status: 'success' });
+          return results;
         }
         results.attempts.push({ selector, status: 'not_found_or_hidden' });
       } catch (e) {
@@ -180,11 +161,9 @@ Return JSON (no markdown fences) with:
       }
     }
 
-    // Last resort: find by visible text content
+    // Last resort: text content match
     try {
-      const textContent = originalSelector
-        .replace(/.*"([^"]*)".*/, '$1')
-        .replace(/.*text=/, '');
+      const textContent = originalSelector.replace(/.*"([^"]*)".*/, '$1').replace(/.*text=/, '');
       if (textContent && textContent !== originalSelector) {
         const byText = await page.$(`text="${textContent}"`);
         if (byText && await byText.isVisible()) {
@@ -193,9 +172,19 @@ Return JSON (no markdown fences) with:
           results.attempts.push({ selector: `text="${textContent}"`, status: 'text_fallback_success' });
         }
       }
-    } catch (e) { /* ignore */ }
+    } catch { /* ignore */ }
 
     return results;
+  }
+
+  _errorMessage(err) {
+    if (!err) return 'unknown error';
+    if (typeof err === 'string') return err;
+    if (err.message) return err.message;
+    if (err.Code) return err.Code;
+    if (err.code) return err.code;
+    if (err.name) return err.name;
+    try { return JSON.stringify(err); } catch { return 'unknown error'; }
   }
 }
 

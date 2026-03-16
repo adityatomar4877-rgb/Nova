@@ -3,6 +3,7 @@ const PlaywrightRunner = require('../services/playwrightRunner');
 const chaosEngine = require('../services/chaosEngine');
 const reportGenerator = require('../services/reportGenerator');
 const reportController = require('./reportController');
+const persistence = require('../services/persistenceService');
 const { initFirebase } = require('../../firebase/config');
 const { emitTestProgress, emitTestComplete, emitTestLog } = require('../services/socketService');
 
@@ -11,7 +12,7 @@ const { db } = initFirebase();
 // In-memory store for active tests
 const activeTests = new Map();
 
-// Simple concurrency guard — track running test IDs
+// Concurrency guard
 const runningTests = new Set();
 
 // ─── Input validation ────────────────────────────────────────────────────────
@@ -40,7 +41,17 @@ function validateTestInput(testDescription, targetUrl) {
   return null;
 }
 
-// ─── Shared execution helper ─────────────────────────────────────────────────
+// ─── Hydrate in-memory store from disk on startup ────────────────────────────
+
+function hydrateFromPersistence(tests) {
+  for (const test of tests) {
+    if (test.testId) {
+      activeTests.set(test.testId, test);
+    }
+  }
+}
+
+// ─── Shared execution helper (also exported for scheduler) ───────────────────
 
 async function runExecution(io, testPlan, chaosMode) {
   const testId = testPlan.testId;
@@ -58,7 +69,9 @@ async function runExecution(io, testPlan, chaosMode) {
     });
   }
 
-  activeTests.set(testId, { plan: planToExecute, status: 'running' });
+  const testEntry = { plan: planToExecute, status: 'running' };
+  activeTests.set(testId, testEntry);
+  persistence.saveTest(testId, testEntry);
   runningTests.add(testId);
 
   try {
@@ -67,7 +80,6 @@ async function runExecution(io, testPlan, chaosMode) {
       message: '🚀 Launching browser and starting test execution...'
     });
 
-    // Pass testId to runner so screenshots are namespaced per test
     const runner = new PlaywrightRunner(testId);
     const results = await runner.executeSteps(
       planToExecute.steps,
@@ -79,30 +91,44 @@ async function runExecution(io, testPlan, chaosMode) {
           totalSteps: progress.total,
           result: progress.result
         });
+        // Surface step errors to the live log panel
+        if (progress.result?.status === 'error' || progress.result?.status === 'failed') {
+          emitTestLog(io, testId, {
+            type: 'error',
+            message: `❌ Step ${progress.step}: ${progress.result.error || progress.result.status}`
+          });
+        } else if (progress.result?.status === 'passed') {
+          emitTestLog(io, testId, {
+            type: 'info',
+            message: `✅ Step ${progress.step}: ${progress.result.description} (${progress.result.duration}ms)`
+          });
+        }
       }
     );
 
     const report = reportGenerator.generateReport(planToExecute, results);
 
-    // Persist to Firebase (or local fallback)
+    // Persist everywhere
     try {
       await db.collection('reports').doc(report.reportId).set(report);
       await db.collection('testPlans').doc(testId).set({
-        ...planToExecute,
-        status: 'completed',
-        reportId: report.reportId
+        ...planToExecute, status: 'completed', reportId: report.reportId
       });
     } catch (e) { /* local fallback below */ }
 
-    // Always sync to reportController's in-memory store so /api/reports works
     reportController.storeReport(report);
+    persistence.saveReport(report);
 
-    activeTests.set(testId, { plan: planToExecute, status: 'completed', report });
+    const completed = { plan: planToExecute, status: 'completed', report };
+    activeTests.set(testId, completed);
+    persistence.saveTest(testId, completed);
+
     emitTestComplete(io, testId, report);
-
     return report;
   } catch (error) {
-    activeTests.set(testId, { plan: planToExecute, status: 'failed', error: error.message });
+    const failed = { plan: planToExecute, status: 'failed', error: error.message };
+    activeTests.set(testId, failed);
+    persistence.saveTest(testId, failed);
     emitTestLog(io, testId, { type: 'error', message: `Execution failed: ${error.message}` });
     throw error;
   } finally {
@@ -116,16 +142,15 @@ const testController = {
   async createTestPlan(req, res) {
     try {
       const { testDescription, targetUrl } = req.body;
+      const err = validateTestInput(testDescription, targetUrl);
+      if (err) return res.status(400).json({ error: err });
 
-      const validationError = validateTestInput(testDescription, targetUrl);
-      if (validationError) return res.status(400).json({ error: validationError });
-
-      const testPlan = await testPlanner.generateTestPlan(
-        testDescription.trim(), targetUrl.trim()
-      );
-
+      const testPlan = await testPlanner.generateTestPlan(testDescription.trim(), targetUrl.trim());
       try { await db.collection('testPlans').doc(testPlan.testId).set(testPlan); } catch (e) { }
-      activeTests.set(testPlan.testId, { plan: testPlan, status: 'planned' });
+
+      const entry = { plan: testPlan, status: 'planned' };
+      activeTests.set(testPlan.testId, entry);
+      persistence.saveTest(testPlan.testId, entry);
 
       res.json({ success: true, testPlan });
     } catch (error) {
@@ -137,7 +162,6 @@ const testController = {
   async executeTest(req, res) {
     try {
       const { testPlan, chaosMode } = req.body;
-
       if (!testPlan || !testPlan.testId || !testPlan.steps || !testPlan.targetUrl) {
         return res.status(400).json({ error: 'Missing or malformed testPlan' });
       }
@@ -146,19 +170,9 @@ const testController = {
       }
 
       const io = req.app.get('io');
-
-      res.json({
-        success: true,
-        testId: testPlan.testId,
-        message: 'Test execution started',
-        totalSteps: testPlan.steps.length
-      });
-
-      runExecution(io, testPlan, !!chaosMode).catch(err => {
-        console.error('❌ Background execution error:', err);
-      });
+      res.json({ success: true, testId: testPlan.testId, message: 'Test execution started', totalSteps: testPlan.steps.length });
+      runExecution(io, testPlan, !!chaosMode).catch(err => console.error('❌ Background execution error:', err));
     } catch (error) {
-      console.error('❌ Execute endpoint error:', error);
       res.status(500).json({ error: error.message });
     }
   },
@@ -166,33 +180,19 @@ const testController = {
   async planAndRun(req, res) {
     try {
       const { testDescription, targetUrl, chaosMode } = req.body;
-
-      const validationError = validateTestInput(testDescription, targetUrl);
-      if (validationError) return res.status(400).json({ error: validationError });
+      const err = validateTestInput(testDescription, targetUrl);
+      if (err) return res.status(400).json({ error: err });
 
       const io = req.app.get('io');
+      emitTestLog(io, 'pending', { type: 'info', message: '🧠 Generating test plan from natural language...' });
 
-      emitTestLog(io, 'pending', {
-        type: 'info',
-        message: '🧠 Generating test plan from natural language...'
-      });
+      const testPlan = await testPlanner.generateTestPlan(testDescription.trim(), targetUrl.trim());
+      const entry = { plan: testPlan, status: 'planned' };
+      activeTests.set(testPlan.testId, entry);
+      persistence.saveTest(testPlan.testId, entry);
 
-      const testPlan = await testPlanner.generateTestPlan(
-        testDescription.trim(), targetUrl.trim()
-      );
-
-      activeTests.set(testPlan.testId, { plan: testPlan, status: 'planned' });
-
-      res.json({
-        success: true,
-        testId: testPlan.testId,
-        testPlan,
-        message: 'Test plan generated, execution starting...'
-      });
-
-      runExecution(io, testPlan, !!chaosMode).catch(err => {
-        console.error('❌ Background plan-and-run error:', err);
-      });
+      res.json({ success: true, testId: testPlan.testId, testPlan, message: 'Test plan generated, execution starting...' });
+      runExecution(io, testPlan, !!chaosMode).catch(err => console.error('❌ Background plan-and-run error:', err));
     } catch (error) {
       console.error('❌ Plan and run failed:', error);
       res.status(500).json({ error: error.message });
@@ -201,21 +201,10 @@ const testController = {
 
   async getTestStatus(req, res) {
     const { testId } = req.params;
-
-    if (!testId || typeof testId !== 'string') {
-      return res.status(400).json({ error: 'Invalid testId' });
-    }
-
+    if (!testId) return res.status(400).json({ error: 'Invalid testId' });
     const test = activeTests.get(testId);
     if (!test) return res.status(404).json({ error: 'Test not found' });
-
-    res.json({
-      testId,
-      status: test.status,
-      plan: test.plan,
-      report: test.report || null,
-      error: test.error || null
-    });
+    res.json({ testId, status: test.status, plan: test.plan, report: test.report || null, error: test.error || null });
   },
 
   async listTests(req, res) {
@@ -223,11 +212,11 @@ const testController = {
     for (const [testId, test] of activeTests) {
       tests.push({
         testId,
-        name: test.plan.name,
-        targetUrl: test.plan.targetUrl,
+        name: test.plan?.name,
+        targetUrl: test.plan?.targetUrl,
         status: test.status,
-        chaosMode: test.plan.chaosMode || false,
-        createdAt: test.plan.createdAt,
+        chaosMode: test.plan?.chaosMode || false,
+        createdAt: test.plan?.createdAt,
         reportId: test.report?.reportId || null
       });
     }
@@ -237,3 +226,5 @@ const testController = {
 };
 
 module.exports = testController;
+module.exports.runExecution = runExecution;
+module.exports.hydrateFromPersistence = hydrateFromPersistence;

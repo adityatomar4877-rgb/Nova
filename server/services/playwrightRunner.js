@@ -53,15 +53,21 @@ class PlaywrightRunner {
     return this.page;
   }
 
-  async executeSteps(steps, targetUrl, onProgress) {
+  async executeSteps(steps, targetUrl, onProgress, onLog) {
     const results = [];
 
     try {
+      console.log(`🚀 Launching browser for test...`);
       await this.launch();
+      console.log(`✅ Browser launched`);
 
       for (const step of steps) {
+        console.log(`▶️  Step ${step.step}/${steps.length}: ${step.action} — ${step.description}`);
+
         const stepResult = await this.executeStep(step, targetUrl);
         results.push(stepResult);
+
+        console.log(`   ${stepResult.status === 'passed' ? '✅' : '❌'} ${stepResult.status} (${stepResult.duration}ms)${stepResult.error ? ' — ' + stepResult.error : ''}`);
 
         if (onProgress) {
           onProgress({
@@ -72,14 +78,27 @@ class PlaywrightRunner {
         }
 
         // Small delay between steps for stability
-        await this.page.waitForTimeout(500);
+        if (this.page) {
+          await this.page.waitForTimeout(500);
+        }
       }
     } catch (error) {
-      results.push({
+      console.error(`💥 Fatal runner error:`, error);
+      const fatalResult = {
         step: 'fatal',
         status: 'error',
-        error: error.message
-      });
+        error: error.message || String(error)
+      };
+      results.push(fatalResult);
+
+      // Surface the fatal error via onProgress so the socket emits it
+      if (onProgress) {
+        onProgress({
+          step: 0,
+          total: steps.length,
+          result: fatalResult
+        });
+      }
     } finally {
       await this.cleanup();
     }

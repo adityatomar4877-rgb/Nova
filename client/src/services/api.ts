@@ -126,6 +126,10 @@ export const reportService = {
     const { data } = await api.get(`/reports/${reportId}/bugs`);
     return data.bugs;
   },
+
+  downloadPdfUrl(reportId: string) {
+    return `${API_URL}/api/reports/${reportId}/pdf`;
+  },
 };
 
 export const githubService = {

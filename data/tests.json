@@ -1,0 +1,2759 @@
+{
+  "9794e3e7-935d-4526-96fd-ac12855bac26": {
+    "plan": {
+      "testId": "9794e3e7-935d-4526-96fd-ac12855bac26",
+      "name": "Test the login flow and verify error messages for invalid credentials",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "login link or button",
+          "description": "Navigate to login page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture login page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "email or username input",
+          "value": "testuser@example.com",
+          "description": "Enter email"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "password input",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "element": "login or sign in button",
+          "description": "Submit login form"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for login"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture post-login state"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "element": "dashboard or welcome message",
+          "expected": "visible",
+          "description": "Verify login succeeded"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-13T16:24:57.391Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-13T16:24:57.393Z"
+  },
+  "31eaedd4-f49c-4b39-8116-53f014ded9e1": {
+    "plan": {
+      "testId": "31eaedd4-f49c-4b39-8116-53f014ded9e1",
+      "name": "Test the login flow and verify error messages for invalid credentials",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "login link or button",
+          "description": "Navigate to login page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture login page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "email or username input",
+          "value": "testuser@example.com",
+          "description": "Enter email"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "password input",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "element": "login or sign in button",
+          "description": "Submit login form"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for login"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture post-login state"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "element": "dashboard or welcome message",
+          "expected": "visible",
+          "description": "Verify login succeeded"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:10:20.911Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:10:20.916Z"
+  },
+  "7ca59f56-a617-4fa9-ace2-98d06c1057de": {
+    "plan": {
+      "testId": "7ca59f56-a617-4fa9-ace2-98d06c1057de",
+      "name": "Test the login flow and verify error messages for invalid credentials",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "login link or button",
+          "description": "Navigate to login page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture login page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "email or username input",
+          "value": "testuser@example.com",
+          "description": "Enter email"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "password input",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "element": "login or sign in button",
+          "description": "Submit login form"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for login"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture post-login state"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "element": "dashboard or welcome message",
+          "expected": "visible",
+          "description": "Verify login succeeded"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:12:18.736Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:12:18.739Z"
+  },
+  "778a8b6a-dc71-419e-a8d9-c4546c481241": {
+    "plan": {
+      "testId": "778a8b6a-dc71-419e-a8d9-c4546c481241",
+      "name": "Test the signup flow and verify password reset works",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "signup link or button",
+          "description": "Navigate to signup page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture signup page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "name input field",
+          "value": "Test User",
+          "description": "Enter full name"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "email input field",
+          "value": "testuser@example.com",
+          "description": "Enter email address"
+        },
+        {
+          "step": 7,
+          "action": "type",
+          "element": "password input field",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "element": "create account or signup button",
+          "description": "Submit signup form"
+        },
+        {
+          "step": 9,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for form submission"
+        },
+        {
+          "step": 10,
+          "action": "screenshot",
+          "description": "Capture result after signup"
+        },
+        {
+          "step": 11,
+          "action": "verify",
+          "element": "success message or dashboard",
+          "expected": "visible",
+          "description": "Verify signup succeeded"
+        },
+        {
+          "step": 12,
+          "action": "click",
+          "element": "forgot password or reset link",
+          "description": "Click forgot password"
+        },
+        {
+          "step": 13,
+          "action": "screenshot",
+          "description": "Capture password reset page"
+        },
+        {
+          "step": 14,
+          "action": "type",
+          "element": "email input",
+          "value": "testuser@example.com",
+          "description": "Enter email for reset"
+        },
+        {
+          "step": 15,
+          "action": "click",
+          "element": "send reset or submit button",
+          "description": "Submit reset request"
+        },
+        {
+          "step": 16,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for response"
+        },
+        {
+          "step": 17,
+          "action": "verify",
+          "element": "confirmation message",
+          "expected": "visible",
+          "description": "Verify reset email sent"
+        },
+        {
+          "step": 18,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:18:39.070Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:18:39.073Z"
+  },
+  "0dbbbfc2-bb3e-4437-afc2-133b0018050c": {
+    "plan": {
+      "testId": "0dbbbfc2-bb3e-4437-afc2-133b0018050c",
+      "name": "Verify the money transfer feature processes transactions correctly",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "transfer or payment link",
+          "description": "Navigate to transfer page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture transfer page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "recipient input",
+          "value": "john@example.com",
+          "description": "Enter recipient"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "amount input",
+          "value": "100",
+          "description": "Enter transfer amount"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "element": "send or transfer button",
+          "description": "Submit transfer"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for transfer"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture transfer result"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "element": "success message or confirmation",
+          "expected": "visible",
+          "description": "Verify transfer succeeded"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:22:48.363Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:22:48.364Z"
+  },
+  "149e3766-9042-48fb-96bc-764dbaa9954c": {
+    "plan": {
+      "testId": "149e3766-9042-48fb-96bc-764dbaa9954c",
+      "name": "Test the signup flow and verify password reset works",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "signup link or button",
+          "description": "Navigate to signup page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture signup page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "name input field",
+          "value": "Test User",
+          "description": "Enter full name"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "email input field",
+          "value": "testuser@example.com",
+          "description": "Enter email address"
+        },
+        {
+          "step": 7,
+          "action": "type",
+          "element": "password input field",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "element": "create account or signup button",
+          "description": "Submit signup form"
+        },
+        {
+          "step": 9,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for form submission"
+        },
+        {
+          "step": 10,
+          "action": "screenshot",
+          "description": "Capture result after signup"
+        },
+        {
+          "step": 11,
+          "action": "verify",
+          "element": "success message or dashboard",
+          "expected": "visible",
+          "description": "Verify signup succeeded"
+        },
+        {
+          "step": 12,
+          "action": "click",
+          "element": "forgot password or reset link",
+          "description": "Click forgot password"
+        },
+        {
+          "step": 13,
+          "action": "screenshot",
+          "description": "Capture password reset page"
+        },
+        {
+          "step": 14,
+          "action": "type",
+          "element": "email input",
+          "value": "testuser@example.com",
+          "description": "Enter email for reset"
+        },
+        {
+          "step": 15,
+          "action": "click",
+          "element": "send reset or submit button",
+          "description": "Submit reset request"
+        },
+        {
+          "step": 16,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for response"
+        },
+        {
+          "step": 17,
+          "action": "verify",
+          "element": "confirmation message",
+          "expected": "visible",
+          "description": "Verify reset email sent"
+        },
+        {
+          "step": 18,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:24:29.505Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:24:29.507Z"
+  },
+  "6107430a-a80a-48bc-bb86-52de721df4c8": {
+    "plan": {
+      "testId": "6107430a-a80a-48bc-bb86-52de721df4c8",
+      "name": "Test the login flow and verify error messages for invalid credentials",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "login link or button",
+          "description": "Navigate to login page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture login page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "email or username input",
+          "value": "testuser@example.com",
+          "description": "Enter email"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "password input",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "element": "login or sign in button",
+          "description": "Submit login form"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for login"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture post-login state"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "element": "dashboard or welcome message",
+          "expected": "visible",
+          "description": "Verify login succeeded"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:28:23.301Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:28:23.304Z"
+  },
+  "ce3d778b-bd97-48ae-9d72-d3ea6dc3bf51": {
+    "plan": {
+      "testId": "ce3d778b-bd97-48ae-9d72-d3ea6dc3bf51",
+      "name": "Test the signup flow and verify password reset works",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "signup link or button",
+          "description": "Navigate to signup page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture signup page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "name input field",
+          "value": "Test User",
+          "description": "Enter full name"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "email input field",
+          "value": "testuser@example.com",
+          "description": "Enter email address"
+        },
+        {
+          "step": 7,
+          "action": "type",
+          "element": "password input field",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "element": "create account or signup button",
+          "description": "Submit signup form"
+        },
+        {
+          "step": 9,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for form submission"
+        },
+        {
+          "step": 10,
+          "action": "screenshot",
+          "description": "Capture result after signup"
+        },
+        {
+          "step": 11,
+          "action": "verify",
+          "element": "success message or dashboard",
+          "expected": "visible",
+          "description": "Verify signup succeeded"
+        },
+        {
+          "step": 12,
+          "action": "click",
+          "element": "forgot password or reset link",
+          "description": "Click forgot password"
+        },
+        {
+          "step": 13,
+          "action": "screenshot",
+          "description": "Capture password reset page"
+        },
+        {
+          "step": 14,
+          "action": "type",
+          "element": "email input",
+          "value": "testuser@example.com",
+          "description": "Enter email for reset"
+        },
+        {
+          "step": 15,
+          "action": "click",
+          "element": "send reset or submit button",
+          "description": "Submit reset request"
+        },
+        {
+          "step": 16,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for response"
+        },
+        {
+          "step": 17,
+          "action": "verify",
+          "element": "confirmation message",
+          "expected": "visible",
+          "description": "Verify reset email sent"
+        },
+        {
+          "step": 18,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:28:54.465Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:28:54.466Z"
+  },
+  "e3636487-5401-42bc-b140-f08d032ddd7a": {
+    "plan": {
+      "testId": "e3636487-5401-42bc-b140-f08d032ddd7a",
+      "name": "Test the signup flow and verify password reset works",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "signup link or button",
+          "description": "Navigate to signup page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture signup page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "name input field",
+          "value": "Test User",
+          "description": "Enter full name"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "email input field",
+          "value": "testuser@example.com",
+          "description": "Enter email address"
+        },
+        {
+          "step": 7,
+          "action": "type",
+          "element": "password input field",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "element": "create account or signup button",
+          "description": "Submit signup form"
+        },
+        {
+          "step": 9,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for form submission"
+        },
+        {
+          "step": 10,
+          "action": "screenshot",
+          "description": "Capture result after signup"
+        },
+        {
+          "step": 11,
+          "action": "verify",
+          "element": "success message or dashboard",
+          "expected": "visible",
+          "description": "Verify signup succeeded"
+        },
+        {
+          "step": 12,
+          "action": "click",
+          "element": "forgot password or reset link",
+          "description": "Click forgot password"
+        },
+        {
+          "step": 13,
+          "action": "screenshot",
+          "description": "Capture password reset page"
+        },
+        {
+          "step": 14,
+          "action": "type",
+          "element": "email input",
+          "value": "testuser@example.com",
+          "description": "Enter email for reset"
+        },
+        {
+          "step": 15,
+          "action": "click",
+          "element": "send reset or submit button",
+          "description": "Submit reset request"
+        },
+        {
+          "step": 16,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for response"
+        },
+        {
+          "step": 17,
+          "action": "verify",
+          "element": "confirmation message",
+          "expected": "visible",
+          "description": "Verify reset email sent"
+        },
+        {
+          "step": 18,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:30:41.494Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:30:41.497Z"
+  },
+  "d6925d8e-c157-4609-8c32-0e096e2ca5ab": {
+    "plan": {
+      "testId": "d6925d8e-c157-4609-8c32-0e096e2ca5ab",
+      "name": "Test all form validations on the registration page",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "scroll",
+          "description": "Scroll to explore the page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture scrolled state"
+        },
+        {
+          "step": 5,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:32:18.133Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:32:18.134Z"
+  },
+  "d31a52c8-7b1a-458f-8dbc-3bab13476153": {
+    "plan": {
+      "testId": "d31a52c8-7b1a-458f-8dbc-3bab13476153",
+      "name": "Test the signup flow and verify password reset works",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "signup link or button",
+          "description": "Navigate to signup page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture signup page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "name input field",
+          "value": "Test User",
+          "description": "Enter full name"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "email input field",
+          "value": "testuser@example.com",
+          "description": "Enter email address"
+        },
+        {
+          "step": 7,
+          "action": "type",
+          "element": "password input field",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "element": "create account or signup button",
+          "description": "Submit signup form"
+        },
+        {
+          "step": 9,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for form submission"
+        },
+        {
+          "step": 10,
+          "action": "screenshot",
+          "description": "Capture result after signup"
+        },
+        {
+          "step": 11,
+          "action": "verify",
+          "element": "success message or dashboard",
+          "expected": "visible",
+          "description": "Verify signup succeeded"
+        },
+        {
+          "step": 12,
+          "action": "click",
+          "element": "forgot password or reset link",
+          "description": "Click forgot password"
+        },
+        {
+          "step": 13,
+          "action": "screenshot",
+          "description": "Capture password reset page"
+        },
+        {
+          "step": 14,
+          "action": "type",
+          "element": "email input",
+          "value": "testuser@example.com",
+          "description": "Enter email for reset"
+        },
+        {
+          "step": 15,
+          "action": "click",
+          "element": "send reset or submit button",
+          "description": "Submit reset request"
+        },
+        {
+          "step": 16,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for response"
+        },
+        {
+          "step": 17,
+          "action": "verify",
+          "element": "confirmation message",
+          "expected": "visible",
+          "description": "Verify reset email sent"
+        },
+        {
+          "step": 18,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:33:31.617Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:33:31.620Z"
+  },
+  "3d67e4b3-ca72-4db0-b8d3-0d225e507140": {
+    "plan": {
+      "testId": "3d67e4b3-ca72-4db0-b8d3-0d225e507140",
+      "name": "Test the signup flow and verify password reset works",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "signup link or button",
+          "description": "Navigate to signup page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture signup page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "name input field",
+          "value": "Test User",
+          "description": "Enter full name"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "email input field",
+          "value": "testuser@example.com",
+          "description": "Enter email address"
+        },
+        {
+          "step": 7,
+          "action": "type",
+          "element": "password input field",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "element": "create account or signup button",
+          "description": "Submit signup form"
+        },
+        {
+          "step": 9,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for form submission"
+        },
+        {
+          "step": 10,
+          "action": "screenshot",
+          "description": "Capture result after signup"
+        },
+        {
+          "step": 11,
+          "action": "verify",
+          "element": "success message or dashboard",
+          "expected": "visible",
+          "description": "Verify signup succeeded"
+        },
+        {
+          "step": 12,
+          "action": "click",
+          "element": "forgot password or reset link",
+          "description": "Click forgot password"
+        },
+        {
+          "step": 13,
+          "action": "screenshot",
+          "description": "Capture password reset page"
+        },
+        {
+          "step": 14,
+          "action": "type",
+          "element": "email input",
+          "value": "testuser@example.com",
+          "description": "Enter email for reset"
+        },
+        {
+          "step": 15,
+          "action": "click",
+          "element": "send reset or submit button",
+          "description": "Submit reset request"
+        },
+        {
+          "step": 16,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for response"
+        },
+        {
+          "step": 17,
+          "action": "verify",
+          "element": "confirmation message",
+          "expected": "visible",
+          "description": "Verify reset email sent"
+        },
+        {
+          "step": 18,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:38:21.417Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:38:21.419Z"
+  },
+  "f1b59174-bba9-4693-a569-7126e8e36174": {
+    "plan": {
+      "testId": "f1b59174-bba9-4693-a569-7126e8e36174",
+      "name": "Test the signup flow and verify password reset works",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "signup link or button",
+          "description": "Navigate to signup page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture signup page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "name input field",
+          "value": "Test User",
+          "description": "Enter full name"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "email input field",
+          "value": "testuser@example.com",
+          "description": "Enter email address"
+        },
+        {
+          "step": 7,
+          "action": "type",
+          "element": "password input field",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 8,
+          "action": "click",
+          "element": "create account or signup button",
+          "description": "Submit signup form"
+        },
+        {
+          "step": 9,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for form submission"
+        },
+        {
+          "step": 10,
+          "action": "screenshot",
+          "description": "Capture result after signup"
+        },
+        {
+          "step": 11,
+          "action": "verify",
+          "element": "success message or dashboard",
+          "expected": "visible",
+          "description": "Verify signup succeeded"
+        },
+        {
+          "step": 12,
+          "action": "click",
+          "element": "forgot password or reset link",
+          "description": "Click forgot password"
+        },
+        {
+          "step": 13,
+          "action": "screenshot",
+          "description": "Capture password reset page"
+        },
+        {
+          "step": 14,
+          "action": "type",
+          "element": "email input",
+          "value": "testuser@example.com",
+          "description": "Enter email for reset"
+        },
+        {
+          "step": 15,
+          "action": "click",
+          "element": "send reset or submit button",
+          "description": "Submit reset request"
+        },
+        {
+          "step": 16,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for response"
+        },
+        {
+          "step": 17,
+          "action": "verify",
+          "element": "confirmation message",
+          "expected": "visible",
+          "description": "Verify reset email sent"
+        },
+        {
+          "step": 18,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T17:57:23.820Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T17:57:23.823Z"
+  },
+  "fa05a4a3-05c7-4766-b39f-fdb483ced234": {
+    "plan": {
+      "testId": "fa05a4a3-05c7-4766-b39f-fdb483ced234",
+      "name": "Test the login flow and verify error messages for invalid credentials",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "login link or button",
+          "description": "Navigate to login page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture login page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "email or username input",
+          "value": "testuser@example.com",
+          "description": "Enter email"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "password input",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "element": "login or sign in button",
+          "description": "Submit login form"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for login"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture post-login state"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "element": "dashboard or welcome message",
+          "expected": "visible",
+          "description": "Verify login succeeded"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T18:01:23.355Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T18:01:23.356Z"
+  },
+  "2e9c5823-76b4-4a41-b903-5fcb98af9587": {
+    "plan": {
+      "testId": "2e9c5823-76b4-4a41-b903-5fcb98af9587",
+      "name": "Verify the money transfer feature processes transactions correctly",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "transfer or payment link",
+          "description": "Navigate to transfer page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture transfer page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "recipient input",
+          "value": "john@example.com",
+          "description": "Enter recipient"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "amount input",
+          "value": "100",
+          "description": "Enter transfer amount"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "element": "send or transfer button",
+          "description": "Submit transfer"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for transfer"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture transfer result"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "element": "success message or confirmation",
+          "expected": "visible",
+          "description": "Verify transfer succeeded"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T18:01:45.934Z",
+      "status": "planned"
+    },
+    "status": "running",
+    "updatedAt": "2026-03-16T18:01:45.936Z"
+  },
+  "68e78188-6d2f-4547-8be2-23da78835d0b": {
+    "plan": {
+      "testId": "68e78188-6d2f-4547-8be2-23da78835d0b",
+      "name": "Test the login flow and verify error messages for invalid credentials",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "login link or button",
+          "description": "Navigate to login page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture login page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "email or username input",
+          "value": "testuser@example.com",
+          "description": "Enter email"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "password input",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "element": "login or sign in button",
+          "description": "Submit login form"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for login"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture post-login state"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "element": "dashboard or welcome message",
+          "expected": "visible",
+          "description": "Verify login succeeded"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T18:05:14.398Z",
+      "status": "planned"
+    },
+    "status": "completed",
+    "report": {
+      "reportId": "18e8fbee-2217-4944-876f-2f771d3cfa35",
+      "testId": "68e78188-6d2f-4547-8be2-23da78835d0b",
+      "testName": "Test the login flow and verify error messages for invalid credentials",
+      "targetUrl": "http://localhost:5174",
+      "status": "PASSED",
+      "createdAt": "2026-03-16T18:05:33.925Z",
+      "chaosMode": false,
+      "summary": {
+        "totalSteps": 11,
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "passRate": 100
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "description": "Navigate to http://localhost:5174",
+          "status": "passed",
+          "duration": 1279,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state",
+          "status": "passed",
+          "duration": 101,
+          "screenshot": "/screenshots/68e78188-6d2f-4547-8be2-23da78835d0b/step_2_1773684316397.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "description": "Navigate to login page",
+          "status": "passed",
+          "duration": 5113,
+          "screenshot": null,
+          "healingApplied": true,
+          "healingDetails": {
+            "originalSelector": "button:has-text(\"login link or\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          },
+          "statusIcon": "✅"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture login page",
+          "status": "passed",
+          "duration": 35,
+          "screenshot": "/screenshots/68e78188-6d2f-4547-8be2-23da78835d0b/step_4_1773684322615.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "description": "Enter email",
+          "status": "passed",
+          "duration": 32,
+          "screenshot": null,
+          "healingApplied": false,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "description": "Enter password",
+          "status": "passed",
+          "duration": 18,
+          "screenshot": null,
+          "healingApplied": false,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "description": "Submit login form",
+          "status": "passed",
+          "duration": 5044,
+          "screenshot": null,
+          "healingApplied": true,
+          "healingDetails": {
+            "originalSelector": "button:has-text(\"login or sign in\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          },
+          "statusIcon": "✅"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "description": "Wait for login",
+          "status": "passed",
+          "duration": 2001,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture post-login state",
+          "status": "passed",
+          "duration": 38,
+          "screenshot": "/screenshots/68e78188-6d2f-4547-8be2-23da78835d0b/step_9_1773684332252.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "description": "Verify login succeeded",
+          "status": "passed",
+          "duration": 15,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state",
+          "status": "passed",
+          "duration": 37,
+          "screenshot": "/screenshots/68e78188-6d2f-4547-8be2-23da78835d0b/step_11_1773684333308.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        }
+      ],
+      "bugs": [],
+      "consoleLogs": [
+        {
+          "type": "debug",
+          "text": "[vite] connecting...",
+          "timestamp": "2026-03-16T18:05:14.905Z"
+        },
+        {
+          "type": "warning",
+          "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.",
+          "timestamp": "2026-03-16T18:05:14.974Z"
+        },
+        {
+          "type": "warning",
+          "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.",
+          "timestamp": "2026-03-16T18:05:14.981Z"
+        },
+        {
+          "type": "debug",
+          "text": "[vite] connected.",
+          "timestamp": "2026-03-16T18:05:14.982Z"
+        },
+        {
+          "type": "log",
+          "text": "Login attempt: {email: , password: }",
+          "timestamp": "2026-03-16T18:05:22.102Z"
+        },
+        {
+          "type": "log",
+          "text": "Login attempt: {email: testuser@example.com, password: SecurePass123!}",
+          "timestamp": "2026-03-16T18:05:29.245Z"
+        }
+      ],
+      "healingEvents": [
+        {
+          "step": 3,
+          "details": {
+            "originalSelector": "button:has-text(\"login link or\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "details": {
+            "originalSelector": "button:has-text(\"login or sign in\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "updatedAt": "2026-03-16T18:05:33.925Z"
+  },
+  "6a4d85e1-1bb1-4e28-b085-0384e3e4a622": {
+    "plan": {
+      "testId": "6a4d85e1-1bb1-4e28-b085-0384e3e4a622",
+      "name": "Test the login flow and verify error messages for invalid credentials",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "login link or button",
+          "description": "Navigate to login page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture login page"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "element": "email or username input",
+          "value": "testuser@example.com",
+          "description": "Enter email"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "element": "password input",
+          "value": "SecurePass123!",
+          "description": "Enter password"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "element": "login or sign in button",
+          "description": "Submit login form"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "duration": 2000,
+          "description": "Wait for login"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture post-login state"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "element": "dashboard or welcome message",
+          "expected": "visible",
+          "description": "Verify login succeeded"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T18:05:44.424Z",
+      "status": "planned"
+    },
+    "status": "completed",
+    "report": {
+      "reportId": "f433eb3f-5c85-4704-bbe2-a019cfc3f2ca",
+      "testId": "6a4d85e1-1bb1-4e28-b085-0384e3e4a622",
+      "testName": "Test the login flow and verify error messages for invalid credentials",
+      "targetUrl": "http://localhost:5174",
+      "status": "PASSED",
+      "createdAt": "2026-03-16T18:06:03.684Z",
+      "chaosMode": false,
+      "summary": {
+        "totalSteps": 11,
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "passRate": 100
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "description": "Navigate to http://localhost:5174",
+          "status": "passed",
+          "duration": 1223,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state",
+          "status": "passed",
+          "duration": 40,
+          "screenshot": "/screenshots/6a4d85e1-1bb1-4e28-b085-0384e3e4a622/step_2_1773684346327.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "description": "Navigate to login page",
+          "status": "passed",
+          "duration": 5046,
+          "screenshot": null,
+          "healingApplied": true,
+          "healingDetails": {
+            "originalSelector": "button:has-text(\"login link or\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          },
+          "statusIcon": "✅"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture login page",
+          "status": "passed",
+          "duration": 49,
+          "screenshot": "/screenshots/6a4d85e1-1bb1-4e28-b085-0384e3e4a622/step_4_1773684352417.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 5,
+          "action": "type",
+          "description": "Enter email",
+          "status": "passed",
+          "duration": 13,
+          "screenshot": null,
+          "healingApplied": false,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 6,
+          "action": "type",
+          "description": "Enter password",
+          "status": "passed",
+          "duration": 14,
+          "screenshot": null,
+          "healingApplied": false,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 7,
+          "action": "click",
+          "description": "Submit login form",
+          "status": "passed",
+          "duration": 5028,
+          "screenshot": null,
+          "healingApplied": true,
+          "healingDetails": {
+            "originalSelector": "button:has-text(\"login or sign in\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          },
+          "statusIcon": "✅"
+        },
+        {
+          "step": 8,
+          "action": "wait",
+          "description": "Wait for login",
+          "status": "passed",
+          "duration": 2000,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture post-login state",
+          "status": "passed",
+          "duration": 37,
+          "screenshot": "/screenshots/6a4d85e1-1bb1-4e28-b085-0384e3e4a622/step_9_1773684362030.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 10,
+          "action": "verify",
+          "description": "Verify login succeeded",
+          "status": "passed",
+          "duration": 15,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 11,
+          "action": "screenshot",
+          "description": "Capture final page state",
+          "status": "passed",
+          "duration": 36,
+          "screenshot": "/screenshots/6a4d85e1-1bb1-4e28-b085-0384e3e4a622/step_11_1773684363084.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        }
+      ],
+      "bugs": [],
+      "consoleLogs": [
+        {
+          "type": "debug",
+          "text": "[vite] connecting...",
+          "timestamp": "2026-03-16T18:05:44.894Z"
+        },
+        {
+          "type": "warning",
+          "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.",
+          "timestamp": "2026-03-16T18:05:44.966Z"
+        },
+        {
+          "type": "warning",
+          "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.",
+          "timestamp": "2026-03-16T18:05:44.967Z"
+        },
+        {
+          "type": "debug",
+          "text": "[vite] connected.",
+          "timestamp": "2026-03-16T18:05:44.967Z"
+        },
+        {
+          "type": "log",
+          "text": "Login attempt: {email: , password: }",
+          "timestamp": "2026-03-16T18:05:51.910Z"
+        },
+        {
+          "type": "log",
+          "text": "Login attempt: {email: testuser@example.com, password: SecurePass123!}",
+          "timestamp": "2026-03-16T18:05:59.024Z"
+        }
+      ],
+      "healingEvents": [
+        {
+          "step": 3,
+          "details": {
+            "originalSelector": "button:has-text(\"login link or\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          }
+        },
+        {
+          "step": 7,
+          "details": {
+            "originalSelector": "button:has-text(\"login or sign in\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "updatedAt": "2026-03-16T18:06:03.684Z"
+  },
+  "e8b61aca-7297-4df3-bca9-5d5b717fe0aa": {
+    "plan": {
+      "testId": "e8b61aca-7297-4df3-bca9-5d5b717fe0aa",
+      "name": "Test all form validations on the registration page",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "scroll",
+          "description": "Scroll to explore the page"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture scrolled state"
+        },
+        {
+          "step": 5,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T18:07:49.290Z",
+      "status": "planned"
+    },
+    "status": "completed",
+    "report": {
+      "reportId": "f7c4d0e7-a178-4792-b658-b550e05c00e5",
+      "testId": "e8b61aca-7297-4df3-bca9-5d5b717fe0aa",
+      "testName": "Test all form validations on the registration page",
+      "targetUrl": "http://localhost:5174",
+      "status": "PASSED",
+      "createdAt": "2026-03-16T18:07:53.662Z",
+      "chaosMode": false,
+      "summary": {
+        "totalSteps": 5,
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "passRate": 100
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "description": "Navigate to http://localhost:5174",
+          "status": "passed",
+          "duration": 1494,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state",
+          "status": "passed",
+          "duration": 48,
+          "screenshot": "/screenshots/e8b61aca-7297-4df3-bca9-5d5b717fe0aa/step_2_1773684471464.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 3,
+          "action": "scroll",
+          "description": "Scroll to explore the page",
+          "status": "passed",
+          "duration": 4,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture scrolled state",
+          "status": "passed",
+          "duration": 41,
+          "screenshot": "/screenshots/e8b61aca-7297-4df3-bca9-5d5b717fe0aa/step_4_1773684472518.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 5,
+          "action": "screenshot",
+          "description": "Capture final page state",
+          "status": "passed",
+          "duration": 49,
+          "screenshot": "/screenshots/e8b61aca-7297-4df3-bca9-5d5b717fe0aa/step_5_1773684473062.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        }
+      ],
+      "bugs": [],
+      "consoleLogs": [
+        {
+          "type": "debug",
+          "text": "[vite] connecting...",
+          "timestamp": "2026-03-16T18:07:49.893Z"
+        },
+        {
+          "type": "warning",
+          "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.",
+          "timestamp": "2026-03-16T18:07:49.956Z"
+        },
+        {
+          "type": "warning",
+          "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.",
+          "timestamp": "2026-03-16T18:07:49.956Z"
+        },
+        {
+          "type": "debug",
+          "text": "[vite] connected.",
+          "timestamp": "2026-03-16T18:07:49.957Z"
+        }
+      ],
+      "healingEvents": []
+    },
+    "updatedAt": "2026-03-16T18:07:53.662Z"
+  },
+  "b5e8f7c0-a5d1-415c-83eb-083a0a35e4c0": {
+    "plan": {
+      "testId": "b5e8f7c0-a5d1-415c-83eb-083a0a35e4c0",
+      "name": "Test cart checkout and verify the total calculation is accurate",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "cart or checkout link",
+          "description": "Navigate to cart"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture cart page"
+        },
+        {
+          "step": 5,
+          "action": "verify",
+          "element": "cart total or items",
+          "expected": "correct values",
+          "description": "Verify cart contents"
+        },
+        {
+          "step": 6,
+          "action": "click",
+          "element": "checkout or proceed button",
+          "description": "Proceed to checkout"
+        },
+        {
+          "step": 7,
+          "action": "wait",
+          "duration": 1000,
+          "description": "Wait for checkout page"
+        },
+        {
+          "step": 8,
+          "action": "screenshot",
+          "description": "Capture checkout result"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T18:07:59.016Z",
+      "status": "planned"
+    },
+    "status": "completed",
+    "report": {
+      "reportId": "cfda4abc-c12f-4649-9271-d6cf123b155b",
+      "testId": "b5e8f7c0-a5d1-415c-83eb-083a0a35e4c0",
+      "testName": "Test cart checkout and verify the total calculation is accurate",
+      "targetUrl": "http://localhost:5174",
+      "status": "FAILED",
+      "createdAt": "2026-03-16T18:08:18.130Z",
+      "chaosMode": false,
+      "summary": {
+        "totalSteps": 9,
+        "passed": 7,
+        "failed": 2,
+        "errors": 0,
+        "passRate": 78
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "description": "Navigate to http://localhost:5174",
+          "status": "passed",
+          "duration": 3090,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state",
+          "status": "passed",
+          "duration": 38,
+          "screenshot": "/screenshots/b5e8f7c0-a5d1-415c-83eb-083a0a35e4c0/step_2_1773684482789.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "description": "Navigate to cart",
+          "status": "failed",
+          "duration": 5013,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": {
+            "attempts": [
+              {
+                "selector": "text=\"cart or checkout link\"",
+                "status": "not_found_or_hidden"
+              },
+              {
+                "selector": "[aria-label*=\"cart or checkout link\" i]",
+                "status": "not_found_or_hidden"
+              },
+              {
+                "selector": "[placeholder*=\"cart or checkout link\" i]",
+                "status": "not_found_or_hidden"
+              },
+              {
+                "selector": "[title*=\"cart or checkout link\" i]",
+                "status": "not_found_or_hidden"
+              }
+            ]
+          },
+          "error": "Could not find element: cart or checkout link",
+          "statusIcon": "❌"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture cart page",
+          "status": "passed",
+          "duration": 51,
+          "screenshot": "/screenshots/b5e8f7c0-a5d1-415c-83eb-083a0a35e4c0/step_4_1773684488843.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 5,
+          "action": "verify",
+          "description": "Verify cart contents",
+          "status": "failed",
+          "duration": 12,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "error": "Could not verify: cart total or items",
+          "statusIcon": "❌"
+        },
+        {
+          "step": 6,
+          "action": "click",
+          "description": "Proceed to checkout",
+          "status": "passed",
+          "duration": 5052,
+          "screenshot": null,
+          "healingApplied": true,
+          "healingDetails": {
+            "originalSelector": "button:has-text(\"checkout or proceed\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          },
+          "statusIcon": "✅"
+        },
+        {
+          "step": 7,
+          "action": "wait",
+          "description": "Wait for checkout page",
+          "status": "passed",
+          "duration": 1000,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 8,
+          "action": "screenshot",
+          "description": "Capture checkout result",
+          "status": "passed",
+          "duration": 48,
+          "screenshot": "/screenshots/b5e8f7c0-a5d1-415c-83eb-083a0a35e4c0/step_8_1773684496964.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture final page state",
+          "status": "passed",
+          "duration": 48,
+          "screenshot": "/screenshots/b5e8f7c0-a5d1-415c-83eb-083a0a35e4c0/step_9_1773684497512.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        }
+      ],
+      "bugs": [
+        {
+          "bugId": "d19e2807-99e2-45ac-a2d4-1ac9f200846f",
+          "severity": "low",
+          "title": "Navigate to cart - FAILED",
+          "description": "The test step \"Navigate to cart\" failed verification. Could not find element: cart or checkout link",
+          "stepsToReproduce": [
+            "1. Navigate to http://localhost:5174",
+            "2. Capture initial page state",
+            "3. Navigate to cart"
+          ],
+          "expected": "Action should complete successfully",
+          "actual": "Could not find element: cart or checkout link",
+          "screenshot": null,
+          "consoleLogs": [],
+          "chaosCategory": null,
+          "timestamp": "2026-03-16T18:08:18.130Z"
+        },
+        {
+          "bugId": "558a57b8-35f2-4da1-9cbf-c1f9c1047b11",
+          "severity": "medium",
+          "title": "Verify cart contents - FAILED",
+          "description": "The test step \"Verify cart contents\" failed verification. Could not verify: cart total or items",
+          "stepsToReproduce": [
+            "1. Navigate to http://localhost:5174",
+            "2. Capture initial page state",
+            "3. Navigate to cart",
+            "4. Capture cart page",
+            "5. Verify cart contents"
+          ],
+          "expected": "correct values",
+          "actual": "Could not verify: cart total or items",
+          "screenshot": null,
+          "consoleLogs": [],
+          "chaosCategory": null,
+          "timestamp": "2026-03-16T18:08:18.130Z"
+        }
+      ],
+      "consoleLogs": [
+        {
+          "type": "debug",
+          "text": "[vite] connecting...",
+          "timestamp": "2026-03-16T18:07:59.834Z"
+        },
+        {
+          "type": "warning",
+          "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.",
+          "timestamp": "2026-03-16T18:07:59.892Z"
+        },
+        {
+          "type": "warning",
+          "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.",
+          "timestamp": "2026-03-16T18:07:59.894Z"
+        },
+        {
+          "type": "debug",
+          "text": "[vite] connected.",
+          "timestamp": "2026-03-16T18:07:59.894Z"
+        },
+        {
+          "type": "log",
+          "text": "Login attempt: {email: , password: }",
+          "timestamp": "2026-03-16T18:08:14.956Z"
+        }
+      ],
+      "healingEvents": [
+        {
+          "step": 6,
+          "details": {
+            "originalSelector": "button:has-text(\"checkout or proceed\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "updatedAt": "2026-03-16T18:08:18.130Z"
+  },
+  "f5b6478c-e281-4c38-82cf-20122091cd94": {
+    "plan": {
+      "testId": "f5b6478c-e281-4c38-82cf-20122091cd94",
+      "name": "Test cart checkout and verify the total calculation is accurate",
+      "targetUrl": "http://localhost:5174",
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "target": "http://localhost:5174",
+          "description": "Navigate to http://localhost:5174"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "element": "cart or checkout link",
+          "description": "Navigate to cart"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture cart page"
+        },
+        {
+          "step": 5,
+          "action": "verify",
+          "element": "cart total or items",
+          "expected": "correct values",
+          "description": "Verify cart contents"
+        },
+        {
+          "step": 6,
+          "action": "click",
+          "element": "checkout or proceed button",
+          "description": "Proceed to checkout"
+        },
+        {
+          "step": 7,
+          "action": "wait",
+          "duration": 1000,
+          "description": "Wait for checkout page"
+        },
+        {
+          "step": 8,
+          "action": "screenshot",
+          "description": "Capture checkout result"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture final page state"
+        }
+      ],
+      "createdAt": "2026-03-16T18:15:15.859Z",
+      "status": "planned"
+    },
+    "status": "completed",
+    "report": {
+      "reportId": "3d0c2ae8-d32b-4b75-9c4d-b44700619065",
+      "testId": "f5b6478c-e281-4c38-82cf-20122091cd94",
+      "testName": "Test cart checkout and verify the total calculation is accurate",
+      "targetUrl": "http://localhost:5174",
+      "status": "FAILED",
+      "createdAt": "2026-03-16T18:15:33.391Z",
+      "chaosMode": false,
+      "summary": {
+        "totalSteps": 9,
+        "passed": 7,
+        "failed": 2,
+        "errors": 0,
+        "passRate": 78
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "navigate",
+          "description": "Navigate to http://localhost:5174",
+          "status": "passed",
+          "duration": 1473,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 2,
+          "action": "screenshot",
+          "description": "Capture initial page state",
+          "status": "passed",
+          "duration": 53,
+          "screenshot": "/screenshots/f5b6478c-e281-4c38-82cf-20122091cd94/step_2_1773684918041.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 3,
+          "action": "click",
+          "description": "Navigate to cart",
+          "status": "failed",
+          "duration": 5016,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": {
+            "attempts": [
+              {
+                "selector": "text=\"cart or checkout link\"",
+                "status": "not_found_or_hidden"
+              },
+              {
+                "selector": "[aria-label*=\"cart or checkout link\" i]",
+                "status": "not_found_or_hidden"
+              },
+              {
+                "selector": "[placeholder*=\"cart or checkout link\" i]",
+                "status": "not_found_or_hidden"
+              },
+              {
+                "selector": "[title*=\"cart or checkout link\" i]",
+                "status": "not_found_or_hidden"
+              }
+            ]
+          },
+          "error": "Could not find element: cart or checkout link",
+          "statusIcon": "❌"
+        },
+        {
+          "step": 4,
+          "action": "screenshot",
+          "description": "Capture cart page",
+          "status": "passed",
+          "duration": 46,
+          "screenshot": "/screenshots/f5b6478c-e281-4c38-82cf-20122091cd94/step_4_1773684924113.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 5,
+          "action": "verify",
+          "description": "Verify cart contents",
+          "status": "failed",
+          "duration": 15,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "error": "Could not verify: cart total or items",
+          "statusIcon": "❌"
+        },
+        {
+          "step": 6,
+          "action": "click",
+          "description": "Proceed to checkout",
+          "status": "passed",
+          "duration": 5049,
+          "screenshot": null,
+          "healingApplied": true,
+          "healingDetails": {
+            "originalSelector": "button:has-text(\"checkout or proceed\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          },
+          "statusIcon": "✅"
+        },
+        {
+          "step": 7,
+          "action": "wait",
+          "description": "Wait for checkout page",
+          "status": "passed",
+          "duration": 1001,
+          "screenshot": null,
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 8,
+          "action": "screenshot",
+          "description": "Capture checkout result",
+          "status": "passed",
+          "duration": 47,
+          "screenshot": "/screenshots/f5b6478c-e281-4c38-82cf-20122091cd94/step_8_1773684932230.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        },
+        {
+          "step": 9,
+          "action": "screenshot",
+          "description": "Capture final page state",
+          "status": "passed",
+          "duration": 47,
+          "screenshot": "/screenshots/f5b6478c-e281-4c38-82cf-20122091cd94/step_9_1773684932778.png",
+          "healingApplied": false,
+          "healingDetails": null,
+          "statusIcon": "✅"
+        }
+      ],
+      "bugs": [
+        {
+          "bugId": "91cd2fb3-1257-4cf9-ae55-32f13e8cbb97",
+          "severity": "low",
+          "title": "Navigate to cart - FAILED",
+          "description": "The test step \"Navigate to cart\" failed verification. Could not find element: cart or checkout link",
+          "stepsToReproduce": [
+            "1. Navigate to http://localhost:5174",
+            "2. Capture initial page state",
+            "3. Navigate to cart"
+          ],
+          "expected": "Action should complete successfully",
+          "actual": "Could not find element: cart or checkout link",
+          "screenshot": null,
+          "consoleLogs": [],
+          "chaosCategory": null,
+          "timestamp": "2026-03-16T18:15:33.391Z"
+        },
+        {
+          "bugId": "c33b42dc-0f4b-4c79-9501-f4dd152b7aa2",
+          "severity": "medium",
+          "title": "Verify cart contents - FAILED",
+          "description": "The test step \"Verify cart contents\" failed verification. Could not verify: cart total or items",
+          "stepsToReproduce": [
+            "1. Navigate to http://localhost:5174",
+            "2. Capture initial page state",
+            "3. Navigate to cart",
+            "4. Capture cart page",
+            "5. Verify cart contents"
+          ],
+          "expected": "correct values",
+          "actual": "Could not verify: cart total or items",
+          "screenshot": null,
+          "consoleLogs": [],
+          "chaosCategory": null,
+          "timestamp": "2026-03-16T18:15:33.391Z"
+        }
+      ],
+      "consoleLogs": [
+        {
+          "type": "debug",
+          "text": "[vite] connecting...",
+          "timestamp": "2026-03-16T18:15:16.493Z"
+        },
+        {
+          "type": "warning",
+          "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.",
+          "timestamp": "2026-03-16T18:15:16.561Z"
+        },
+        {
+          "type": "warning",
+          "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.",
+          "timestamp": "2026-03-16T18:15:16.562Z"
+        },
+        {
+          "type": "debug",
+          "text": "[vite] connected.",
+          "timestamp": "2026-03-16T18:15:16.562Z"
+        },
+        {
+          "type": "log",
+          "text": "Login attempt: {email: , password: }",
+          "timestamp": "2026-03-16T18:15:30.222Z"
+        }
+      ],
+      "healingEvents": [
+        {
+          "step": 6,
+          "details": {
+            "originalSelector": "button:has-text(\"checkout or proceed\")",
+            "healedSelector": "button[type=\"submit\"]",
+            "message": "Selector changed but element visually identified.",
+            "attempts": [
+              {
+                "selector": "button[type=\"submit\"]",
+                "status": "success"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "updatedAt": "2026-03-16T18:15:33.391Z"
+  }
+}
